@@ -26,7 +26,7 @@ struct Vector2 {
 };
 ```
 
-If we now want to serialize from and deserialize to it, we can make use of [rw::json::serialize](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json#serializestdbasic_ostream-const-t-bool-int) and [rw::json::deserialize](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json#deserializestdbasic_istream-t):
+If we now want to serialize from and deserialize to it, we can make use of [rw::json::serialize](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json#serialize) and [rw::json::deserialize](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json#deserialize):
 
 ```c++
 int main() {
