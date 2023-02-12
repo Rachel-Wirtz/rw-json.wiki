@@ -82,31 +82,32 @@ basic_json(basic_json&&) = default;
 The move constructor is protected and defaulted.
 
 ## ~basic_json
-The destructor is protected and defaulted.
 ```c++
 protected: 
 ~basic_json() = default;
 ```
+The destructor is protected and defaulted.
 
 ## operator=
-1) The copy assignment operator is protected and defaulted.
 ```c++
 protected: 
 basic_json& operator=(const basic_json&) = default;
 ```
+The copy assignment operator is protected and defaulted.
 ***
-2) The move assignment operator is protected and defaulted.
+
 ```c++
 protected: 
 basic_json& operator=(basic_json&&) = default;
 ```
+The move assignment operator is protected and defaulted.
 
 ## serialize
-Serializes a value from a stream.
 ```c++
 template<typename T, typename StreamTraits> requires ((inputable<T, variant> || writable<T>) && !std::is_pointer_v<T>)
 static std::optional<std::exception> serialize(std::basic_ostream<Char, StreamTraits>& os, const T& value, bool use_indents = false, int indent_level = 0) noexcept;
 ```
+Serializes a value from a stream.
 ### Parameters
 `std::basic_ostream& os`\
 Specifies the stream from which to read from. The stream's character type needs to match libraries [Char](#char) template parameter.
@@ -124,8 +125,7 @@ If the output is specified to be formatted it specifies the starting indentation
 `std::optional<std::exception>`\
 Exceptions thrown in the serialization process are catched and returned, if any.
 
-***
-
+## serialize
 Serializes a value from a string.
 ```c++
 template<typename T, typename StringTraits, typename StringAllocator> requires ((inputable<T, variant> || writable<T>) && !std::is_pointer_v<T>)
