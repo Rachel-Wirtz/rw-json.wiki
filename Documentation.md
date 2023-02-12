@@ -4,7 +4,7 @@ C++ types can be mapped against the six different types of values `rw::json::nul
 
 The most interesting type of all might be the `rw::json::object` as it allows to simply map property names to their respective values. `rw::json::variant` on the other hand is the most powerful as it allows the user code to switch the value type stored as required and react to different values provided in different ways.
 
-In order to map against one of the value types, the bitwise shift operators `operator<<(...)` and `operator>>(...)` are to be overloaded. The following example shows how we can map a Vector2 object against a `rw::json::object` value:
+In order to map against one of the value types, the bitwise shift operators `operator<<` and `operator>>` are to be overloaded. The following example shows how we can map a Vector2 object against a `rw::json::object` value:
 
 ```c++
 #include "rw-json.hpp"
