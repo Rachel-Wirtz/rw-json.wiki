@@ -136,7 +136,6 @@ The instance which was moved into.
 ## serialize
 `public` `static` `noexcept`
 ```c++
-template<typename T,...> requires ((inputable<T, variant> || writable<T>) && !std::is_pointer_v<T>)
 static std::optional<std::exception> serialize(std::basic_ostream&, const T&, bool = false, int = 0) noexcept;
 ```
 Serializes a value into a stream.
@@ -162,7 +161,6 @@ Exceptions thrown in the serialization process are catched and returned, if any.
 
 `public` `static` `noexcept`
 ```c++
-template<typename T,...> requires ((inputable<T, variant> || writable<T>) && !std::is_pointer_v<T>)
 static std::optional<std::exception> serialize(std::basic_string&, const T&, bool = false, int = 0) noexcept;
 ```
 Serializes a value into a string.
@@ -187,7 +185,6 @@ Exceptions thrown in the serialization process are catched and returned, if any.
 ## deserialize
 `public` `static` `noexcept`
 ```c++
-template<typename T,...> requires ((outputable<T, variant> || readable<T>) && !std::is_pointer_v<T>)
 static std::optional<std::exception> deserialize(std::basic_istream&, T&) noexcept;
 ```
 Deserializes a value from a stream.
@@ -207,7 +204,6 @@ Exceptions thrown in the deserialization process are catched and returned, if an
 
 `public` `static` `noexcept`
 ```c++
-template<typename T,...>  requires ((outputable<T, variant> || readable<T>) && !std::is_pointer_v<T>)
 static std::optional<std::exception> deserialize(const std::basic_string&, T&) noexcept;
 ```
 Deserializes a value from a string.
