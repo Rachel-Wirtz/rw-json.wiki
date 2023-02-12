@@ -8,7 +8,7 @@ Defines the "string" value.
 ## _Value
 `private`
 ```c++
-std::basic_string<Char, Traits, Allocator> _Value;
+std::basic_string _Value;
 ```
 The stored value.
 
@@ -17,7 +17,6 @@ The stored value.
 ## operator<<
 `public`
 ```c++
-template<typename T> requires (std::constructible_from<std::basic_string, T> && !std::same_as<T, std::nullptr_t>)
 string& operator<<(const T&);
 ```
 Creates the mapping to take string types as input.
@@ -33,7 +32,6 @@ The instance which was assigned to.
 ## operator>>
 `public` `const`
 ```c++
-template<typename T> requires (std::constructible_from<T, std::basic_string> && !std::same_as<T, std::nullptr_t>)
 const string& operator>>(std::basic_string&) const;
 ```
 Creates the mapping to provide `std::basic_string` as output.
