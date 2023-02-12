@@ -1,0 +1,1 @@
+Defines the "array" value.
