@@ -1,8 +1,8 @@
-Contains the entire library, all its functions and objects.
 ```c++
 template<typename Char, typename Traits = std::char_traits<Char>, typename Allocator = std::allocator<Char>>
 struct basic_json;
 ```
+Contains the entire library, all its functions and objects.
 
 # Template Parameters
 
@@ -19,53 +19,67 @@ Defines which allocator the entire library uses. Sub types might rebind the allo
 # Members
 
 ## inputable
-Concept to detect if a type `From` is mapped for input to the type `To`.
 ```c++
 template<typename From, typename To = variant>
 static constexpr bool inputable;
 ```
+Concept to detect if a type `From` is mapped for input to the type `To`, so the following overload is defined:
+```c++
+To& operator<<(To&, const From&);
+```
 
 ## outputable
-Concept to detect if a type `To` is mapped for output from the type `From`.
 ```c++
 template<typename To, typename From = variant>
 static constexpr bool outputable;
 ```
+Concept to detect if a type `To` is mapped for output from the type `From`, so the following overload is defined:
+```c++
+const From& operator>>(const From&, To&);
+```
 
 ## writable
-Concept to detect if type `T` has known json grammar for writing. 
 ```c++
 template<typename T>
 static constexpr bool writable;
 ```
+Concept to detect if type `T` has known json grammar for writing, so the following overload is defined:
+```c++
+std::basic_ostream& writer::operator()(std::basic_ostream&, const T&) const;
+```
 
 ## readable
-Concept to detect if type `T` has known json grammar for reading. 
 ```c++
 template<typename T>
 static constexpr bool readable;
+```
+Concept to detect if type `T` has known json grammar for reading, so the following overload is defined:
+```c++
+std::basic_istream& reader::operator()(std::basic_istream&, T&) const;
 ```
 
 # Methods
 
 ## basic_json
-1) The default constructor is protected and defaulted.
 ```c++    
 protected: 
 basic_json() = default;
 ```
+The default constructor is protected and defaulted.
 ***
-2) The copy constructor is protected and defaulted.
+
 ```c++    
 protected: 
 basic_json(const basic_json&) = default;
 ```
+The copy constructor is protected and defaulted.
 ***
-3) The move constructor is protected and defaulted.
+
 ```c++    
 protected: 
 basic_json(basic_json&&) = default;
 ```
+The move constructor is protected and defaulted.
 
 ## ~basic_json
 The destructor is protected and defaulted.
@@ -111,11 +125,28 @@ If the output is specified to be formatted it specifies the starting indentation
 Exceptions thrown in the serialization process are catched and returned, if any.
 
 ***
-Serializes `value` which type has to either be `writable` or `inputable` into `str`. `use_indents` specifies if the output should be formatted and if so, `indent_level` specifies the initial indent to be used (1 indent = 1 tabulator). `value` is required to not be a pointer type. Any exception thrown in the process is catched and returned as optional.
+
+Serializes a value from a string.
 ```c++
 template<typename T, typename StringTraits, typename StringAllocator> requires ((inputable<T, variant> || writable<T>) && !std::is_pointer_v<T>)
 static std::optional<std::exception> serialize(std::basic_string<Char, StringTraits, StringAllocator>& str, const T& value, bool use_indents = false, int indent_level = 0) noexcept;
 ```
+### Parameters
+`std::basic_string& str`\
+Specifies the string from which to read from. The strings's character type needs to match libraries [Char](#char) template parameter.
+
+`const T& value`\
+Specifies the value to serialize. It needs to fulfill [inputable](#inputable) and/or [writeable](#writable) requirements and is not allowed to be a pointer type.
+
+`bool use_indents`\
+Defines if the output should be formatted (spaces, new lines, tabulators, etc.)
+
+`int indent_level`\
+If the output is specified to be formatted it specifies the starting indentation level. 1 indentation level = 1 tabulator.
+
+### Returns
+`std::optional<std::exception>`\
+Exceptions thrown in the serialization process are catched and returned, if any.
 
 ## deserialize
 1) Deserializes from `is` into `value` which type has to either be `readable` or `outputable`. `value` is required to not be a pointer type. Any exception thrown in the process is catched and returned as optional.
