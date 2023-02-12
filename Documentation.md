@@ -1,11 +1,14 @@
 # rw::basic_json
+
+Contains the entire library, all its functions and objects. Its template parameters define all sub types and are rebound to match each type's requirements (e.g. `rw::basic_json<Char, Traits, Allocator>::array` rebinds the Allocator to match it's value type).
+
+## Declaration
 ```c++ 
 template<typename Char, typename Traits = std::char_traits<Char>, typename Allocator = std::allocator<Char>>
 struct basic_json;
 ```
-`rw::basic_json` contains the entire library, all its functions and objects. Its template parameters define all sub types and are rebound to match each type's requirements (e.g. `rw::basic_json<Char, Traits, Allocator>::array` rebinds the Allocator to match it's value type).
 
-#### Aliases:
+## Aliases
 ```c++
 using json    = basic_json<char>;
 using wjson   = basic_json<wchar_t>;
@@ -14,27 +17,82 @@ using u16json = basic_json<char16_t>;
 using u32json = basic_json<char32_t>;
 ```
 
-**Constructors:**
-```c++    
-protected: basic_json()                  = default;
-protected: basic_json(const basic_json&) = default;
-protected: basic_json(basic_json&&)      = default;
-```
+## Members
 
-**Destructor**:
-```c++
-protected: ~basic_json() = default;
-```
-
-**Members:**
+### inputable
+Concept to detect if a type `From` is mapped for input to the type `To`.
 ```c++
 template<typename From, typename To = variant>
 static constexpr bool inputable;
 ```
 
-**Methods:**
+### outputable
+Concept to detect if a type `To` is mapped for output from the type `From`.
 ```c++
-
+template<typename To, typename From = variant>
+static constexpr bool outputable;
 ```
+
+### writable
+Concept to detect if type `T` has known json grammar for writing. 
+```c++
+template<typename T>
+static constexpr bool writable;
+```
+
+### readable
+Concept to detect if type `T` has known json grammar for reading. 
+```c++
+template<typename T>
+static constexpr bool readable;
+```
+
+## Methods
+
+### basic_json()
+The default constructor is protected and defaulted.
+```c++    
+protected: 
+basic_json() = default;
+```
+
+### basic_json(const basic_json&)
+The copy constructor is protected and defaulted.
+```c++    
+protected: 
+basic_json(const basic_json&) = default;
+```
+
+### basic_json(basic_json&&)
+The move constructor is protected and defaulted.
+```c++    
+protected: 
+basic_json(basic_json&&) = default;
+```
+
+### ~basic_json()
+The destructor is protected and defaulted.
+```c++
+protected: 
+~basic_json() = default;
+```
+
+### basic_json& operator=(const basic_json&)
+The copy assignment operator is protected and defaulted.
+```c++
+protected: 
+basic_json& operator=(const basic_json&) = default;
+```
+
+### basic_json& operator=(basic_json&&)
+The move assignment operator is protected and defaulted.
+```c++
+protected: 
+basic_json& operator=(basic_json&&) = default;
+```
+
+
+
+
 
 # rw::basic_json::variant
