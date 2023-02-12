@@ -1,20 +1,5 @@
 Contains the entire library, all its functions and objects. Its template parameters define all sub types and are rebound to match each type's requirements (e.g. `rw::basic_json<Char, Traits, Allocator>::array` rebinds the Allocator to match it's value type).
 
-# Declaration
-```c++ 
-template<typename Char, typename Traits = std::char_traits<Char>, typename Allocator = std::allocator<Char>>
-struct basic_json;
-```
-
-# Aliases
-```c++
-using json    = basic_json<char>;
-using wjson   = basic_json<wchar_t>;
-using u8json  = basic_json<char8_t>;
-using u16json = basic_json<char16_t>;
-using u32json = basic_json<char32_t>;
-```
-
 # Members
 
 ## inputable
