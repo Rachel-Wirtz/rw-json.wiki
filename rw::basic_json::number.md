@@ -1,7 +1,7 @@
 ```c++
 struct number;
 ```
-Defines the "string" value.
+Defines the "number" value.
 
 # Members
 
