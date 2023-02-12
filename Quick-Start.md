@@ -80,3 +80,47 @@ Deserialized:
 x = 2.5
 y = 4.6
 ```
+In the above example we have mapped `Vector2<T>` against `rw::json::object`. The library automatically maps `std::unique_ptr<Vector2<T>,...>` (respecting the deleter type used) and `std::shared_ptr<Vector2<T>>` as well:
+```c++
+int main() {
+    bool serialize_with_indentation = true;
+
+    std::optional<std::exception> error;
+    std::string json_string{};
+
+    {
+        std::cout << "Serialized:\n";
+
+        std::unique_ptr<Vector2<float>> vec2 = std::make_unique<Vector2<float>>(2.5f, 4.6f);
+
+        error = rw::json::serialize(json_string, vec2, serialize_with_indentation);
+        if (error) {
+            std::cout << "Error: " << error.value().what() << '\n';
+            return EXIT_FAILURE;
+        }
+
+        std::cout << json_string << '\n';
+    }
+
+    std::cout << '\n';
+
+    {
+        std::cout << "Deserialized:\n";
+
+        std::unique_ptr<Vector2<float>> vec2{};
+        error = rw::json::deserialize(json_string, vec2);
+        if (error) {
+            std::cout << "Error: " << error.value().what() << '\n';
+            return EXIT_FAILURE;
+        }
+
+        std::cout << "x = " << vec2->x << '\n';
+        std::cout << "y = " << vec2->y << '\n';
+    }
+
+    return EXIT_SUCCESS;
+}
+```
+Note in the deserialization step, where we provide a `std::unique_ptr<Vector2<float>>` initialized to `nullptr`. For pointer types, the library checks if the deserialized type is `rw::json::null`. In this case the pointer is resetted if initialized or nothing is done if the pointer equals `nullptr`. If the deserialized type is not `rw::json::null`, the library initializes the pointer. It then uses the dereferenced pointer to deserialize further. 
+
+In the same way, when serializing from a pointer type the resulting output is `rw::json::null` if the pointer equals `nullptr`. Othwerwise, the dereferenced pointer is used to serialize further. Therefor pointers act as the "nullable" type by default. **Raw pointers are not supported by default.**
