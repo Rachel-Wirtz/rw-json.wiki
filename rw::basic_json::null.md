@@ -4,6 +4,8 @@ struct null;
 Defines the "null" value.
 
 # Members
+
+## _Value
 `private`
 ```c++
 std::nullptr_t _Value;
