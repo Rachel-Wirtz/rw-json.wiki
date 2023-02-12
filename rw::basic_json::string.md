@@ -1,0 +1,1 @@
+Defines the "string" value.
