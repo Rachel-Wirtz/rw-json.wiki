@@ -123,4 +123,4 @@ int main() {
 ```
 Note in the deserialization step, where we provide a `std::unique_ptr<Vector2<float>>` initialized to `nullptr`. For pointer types, the library checks if the deserialized type is `rw::json::null`. In this case the pointer is resetted if initialized or nothing is done if the pointer equals `nullptr`. If the deserialized type is not `rw::json::null`, the library initializes the pointer. It then uses the dereferenced pointer to deserialize further. 
 
-In the same way, when serializing from a pointer type the resulting output is `rw::json::null` if the pointer equals `nullptr`. Othwerwise, the dereferenced pointer is used to serialize further. Therefor pointers act as the "nullable" type by default. **Raw pointers are not supported by default.**
+In the same way, when serializing from a pointer type the resulting output is `rw::json::null` if the pointer equals `nullptr`. Otherwise, the dereferenced pointer is used to serialize further. Therefor pointers act as the "nullable" type. **Raw pointers are not supported by default.**
