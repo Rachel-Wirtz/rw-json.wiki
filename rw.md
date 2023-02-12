@@ -6,7 +6,7 @@ namespace rw;
 # Types
 
 ## [basic_json](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json)
-Encapsulated the json library.
+Encapsulates the json library.
 ```c++
 template<typename Char, typename Traits = std::char_traits<Char>, typename Allocator = std::allocator<Char>>
 struct basic_json;
