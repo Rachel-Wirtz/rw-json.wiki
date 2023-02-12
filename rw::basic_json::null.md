@@ -17,12 +17,12 @@ The stored value.
 ## operator<<
 `public` `noexcept`
 ```c++
-null& operator<<(std::same_as<std::nullptr_t> auto const&) noexcept;
+null& operator<<(auto const&) noexcept;
 ```
 Creates the mapping to take `std::nullptr_t` as input.
 
 **Parameters**
-1) `std::same_as<std::nullptr_t> auto const&`\
+1) `auto const&`\
 Specifies the value to assign. Has to match `std::nullptr_t` exactly.
 
 **Returns**
@@ -32,12 +32,12 @@ The instance which was assigned to.
 ## operator>>
 `public` `const` `noexcept`
 ```c++
-const null& operator>>(std::same_as<std::nullptr_t> auto&) const noexcept;
+const null& operator>>(auto&) const noexcept;
 ```
 Creates the mapping to provide `std::nullptr_t` as output.
 
 **Parameters**
-1) `std::same_as<std::nullptr_t> auto&`\
+1) `auto&`\
 Specifies the value to assign to. Has to match `std::nullptr_t` exactly.
 
 **Returns**
