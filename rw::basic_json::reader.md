@@ -137,4 +137,21 @@ Specifies the output value.
 - `std::basic_istream&`\
 The stream provided in parameter 1.
 
-***
+
+## get_char
+`private` `static` `constexpr` `noexcept`
+```c++
+static constexpr const Char get_char(const Head&, const Tail& ... ) noexcept;
+```
+Select a character based on the [Char](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json#template-parameters) template parameter.
+
+**Parameters**
+1) `const Head&`\
+
+
+2) `const Tail& ...`\
+Specifies the output value.
+
+**Returns**
+- `std::basic_istream&`\
+The stream provided in parameter 1.
