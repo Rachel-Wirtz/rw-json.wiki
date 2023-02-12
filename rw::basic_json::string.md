@@ -58,10 +58,10 @@ Reference to the value stored.
 ***
 `public` `noexcept`
 ```c++
-const std::basic_string& value(void) noexcept;
+std::basic_string& value(void) noexcept;
 ```
 Enables access to the stored value.
 
 **Returns**
-- `const std::basic_string&`\
+- `std::basic_string&`\
 Reference to the value stored.
