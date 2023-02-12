@@ -32,71 +32,66 @@ static constexpr bool readable;
 
 # Methods
 
-## basic_json()
-The default constructor is protected and defaulted.
+## basic_json
+1) The default constructor is protected and defaulted.
 ```c++    
 protected: 
 basic_json() = default;
 ```
-
-## basic_json(const basic_json&)
-The copy constructor is protected and defaulted.
+***
+2) The copy constructor is protected and defaulted.
 ```c++    
 protected: 
 basic_json(const basic_json&) = default;
 ```
-
-## basic_json(basic_json&&)
-The move constructor is protected and defaulted.
+***
+3) The move constructor is protected and defaulted.
 ```c++    
 protected: 
 basic_json(basic_json&&) = default;
 ```
 
-## ~basic_json()
+## ~basic_json
 The destructor is protected and defaulted.
 ```c++
 protected: 
 ~basic_json() = default;
 ```
 
-## operator=(const basic_json&)
-The copy assignment operator is protected and defaulted.
+## operator=
+1) The copy assignment operator is protected and defaulted.
 ```c++
 protected: 
 basic_json& operator=(const basic_json&) = default;
 ```
-
-## operator=(basic_json&&)
-The move assignment operator is protected and defaulted.
+***
+2) The move assignment operator is protected and defaulted.
 ```c++
 protected: 
 basic_json& operator=(basic_json&&) = default;
 ```
 
-## serialize(std::basic_ostream&, const T&, bool, int)
-Serializes `value` which type has to either be `writable` or `inputable` into `os`. `use_indents` specifies if the output should be formatted and if so, `indent_level` specifies the initial indent to be used (1 indent = 1 tabulator). `value` is required to not be a pointer type. Any exception thrown in the process is catched and returned as optional.
+## serialize
+1) Serializes `value` which type has to either be `writable` or `inputable` into `os`. `use_indents` specifies if the output should be formatted and if so, `indent_level` specifies the initial indent to be used (1 indent = 1 tabulator). `value` is required to not be a pointer type. Any exception thrown in the process is catched and returned as optional.
 ```c++
 template<typename T, typename StreamTraits> requires ((inputable<T, variant> || writable<T>) && !std::is_pointer_v<T>)
 static std::optional<std::exception> serialize(std::basic_ostream<Char, StreamTraits>& os, const T& value, bool use_indents = false, int indent_level = 0) noexcept;
 ```
-
-## serialize(std::basic_string&, const T&, bool, int)
-Serializes `value` which type has to either be `writable` or `inputable` into `str`. `use_indents` specifies if the output should be formatted and if so, `indent_level` specifies the initial indent to be used (1 indent = 1 tabulator). `value` is required to not be a pointer type. Any exception thrown in the process is catched and returned as optional.
+***
+2) Serializes `value` which type has to either be `writable` or `inputable` into `str`. `use_indents` specifies if the output should be formatted and if so, `indent_level` specifies the initial indent to be used (1 indent = 1 tabulator). `value` is required to not be a pointer type. Any exception thrown in the process is catched and returned as optional.
 ```c++
 template<typename T, typename StringTraits, typename StringAllocator> requires ((inputable<T, variant> || writable<T>) && !std::is_pointer_v<T>)
 static std::optional<std::exception> serialize(std::basic_string<Char, StringTraits, StringAllocator>& str, const T& value, bool use_indents = false, int indent_level = 0) noexcept;
 ```
 
-## deserialize(std::basic_istream&, T&)
-Deserializes from `is` into `value` which type has to either be `readable` or `outputable`. `value` is required to not be a pointer type. Any exception thrown in the process is catched and returned as optional.
+## deserialize
+1) Deserializes from `is` into `value` which type has to either be `readable` or `outputable`. `value` is required to not be a pointer type. Any exception thrown in the process is catched and returned as optional.
 ```c++
 template<typename T, typename StreamTraits> requires ((outputable<T, variant> || readable<T>) && !std::is_pointer_v<T>)
 static std::optional<std::exception> deserialize(std::basic_istream<Char, StreamTraits>& is, T& value) noexcept;
 ```
-
-## deserialize(const std::basic_string&, T&)
-Deserializes from `str` into `value` which type has to either be `readable` or `outputable`. `value` is required to not be a pointer type. Any exception thrown in the process is catched and returned as optional.
+***
+2) Deserializes from `str` into `value` which type has to either be `readable` or `outputable`. `value` is required to not be a pointer type. Any exception thrown in the process is catched and returned as optional.
 ```c++
 template<typename T, typename StringTraits, typename StringAllocator>  requires ((outputable<T, variant> || readable<T>) && !std::is_pointer_v<T>)
 static std::optional<std::exception> deserialize(const std::basic_string<Char, StringTraits, StringAllocator>& str, T& value) noexcept;
