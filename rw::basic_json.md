@@ -88,13 +88,30 @@ basic_json& operator=(basic_json&&) = default;
 ```
 
 ## serialize
-1) Serializes `value` which type has to either be `writable` or `inputable` into `os`. `use_indents` specifies if the output should be formatted and if so, `indent_level` specifies the initial indent to be used (1 indent = 1 tabulator). `value` is required to not be a pointer type. Any exception thrown in the process is catched and returned as optional.
+Serializes a value from a stream.
 ```c++
 template<typename T, typename StreamTraits> requires ((inputable<T, variant> || writable<T>) && !std::is_pointer_v<T>)
 static std::optional<std::exception> serialize(std::basic_ostream<Char, StreamTraits>& os, const T& value, bool use_indents = false, int indent_level = 0) noexcept;
 ```
+### Parameters
+`std::basic_ostream& os`\
+Specifies the stream from which to read from. The stream's character type needs to match libraries [Char](#char) template parameter.
+
+`const T& value`\
+Specifies the value to serialize. It needs to fulfill [inputable](#inputable) and/or [writeable](#writable) requirements and is not allowed to be a pointer type.
+
+`bool use_indents`\
+Defines if the output should be formatted (spaces, new lines, tabulators, etc.)
+
+`int indent_level`\
+If the output is specified to be formatted it specifies the starting indentation level. 1 indentation level = 1 tabulator.
+
+### Returns
+`std::optional<std::exception>`\
+Exceptions thrown in the serialization process are catched and returned, if any.
+
 ***
-2) Serializes `value` which type has to either be `writable` or `inputable` into `str`. `use_indents` specifies if the output should be formatted and if so, `indent_level` specifies the initial indent to be used (1 indent = 1 tabulator). `value` is required to not be a pointer type. Any exception thrown in the process is catched and returned as optional.
+Serializes `value` which type has to either be `writable` or `inputable` into `str`. `use_indents` specifies if the output should be formatted and if so, `indent_level` specifies the initial indent to be used (1 indent = 1 tabulator). `value` is required to not be a pointer type. Any exception thrown in the process is catched and returned as optional.
 ```c++
 template<typename T, typename StringTraits, typename StringAllocator> requires ((inputable<T, variant> || writable<T>) && !std::is_pointer_v<T>)
 static std::optional<std::exception> serialize(std::basic_string<Char, StringTraits, StringAllocator>& str, const T& value, bool use_indents = false, int indent_level = 0) noexcept;
