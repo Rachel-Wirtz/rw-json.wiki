@@ -112,3 +112,60 @@ static std::optional<std::exception> deserialize(std::basic_istream<Char, Stream
 template<typename T, typename StringTraits, typename StringAllocator>  requires ((outputable<T, variant> || readable<T>) && !std::is_pointer_v<T>)
 static std::optional<std::exception> deserialize(const std::basic_string<Char, StringTraits, StringAllocator>& str, T& value) noexcept;
 ```
+
+
+# Types
+
+## [array](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::array)
+Defines the json array value type.
+```c++
+struct array;
+```
+
+## [boolean](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::boolean)
+Defines the json boolean value type.
+```c++
+struct boolean;
+```
+
+## [null](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::null)
+Defines the json null value type.
+```c++
+struct null;
+```
+
+## [number](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::number)
+Defines the json number value type.
+```c++
+struct number;
+```
+
+## [object](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::object)
+Defines the json object value type.
+```c++
+struct object;
+```
+
+## [reader](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::reader)
+Defines the json reading grammar for all value types.
+```c++
+struct reader;
+```
+
+## [string](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::string)
+Defines the json string value type.
+```c++
+struct string;
+```
+
+## [variant](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::variant)
+Defines a combined type for all json value types.
+```c++
+struct variant;
+```
+
+## [writer](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::writer)
+Defines the json writing grammar for all value types.
+```c++
+struct writer;
+```
