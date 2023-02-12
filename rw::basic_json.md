@@ -1,4 +1,20 @@
-Contains the entire library, all its functions and objects. Its template parameters define all sub types and are rebound to match each type's requirements (e.g. `rw::basic_json<Char, Traits, Allocator>::array` rebinds the Allocator to match it's value type).
+Contains the entire library, all its functions and objects.
+```c++
+template<typename Char, typename Traits = std::char_traits<Char>, typename Allocator = std::allocator<Char>>
+struct basic_json;
+```
+
+# Template Parameters
+
+## Char
+Defines which character type the entire library uses.
+
+## Traits
+Defines which character traits the entire library uses. Defaults to `std::char_traits<Char>`.
+
+## Allocator
+Defines which allocator the entire library uses. Sub types might rebind the allocator from Char to their respective value type. Defaults to `std::allocator<Char>`.
+
 
 # Members
 
