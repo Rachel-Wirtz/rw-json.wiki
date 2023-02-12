@@ -1,0 +1,1 @@
+Defines the variable value mapping against all value types.
