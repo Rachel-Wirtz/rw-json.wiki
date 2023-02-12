@@ -5,7 +5,7 @@ struct basic_json;
 ```
 `rw::basic_json` contains the entire library, all its functions and objects. Its template parameters define all sub types and are rebound to match each type's requirements (e.g. `rw::basic_json<Char, Traits, Allocator>::array` rebinds the Allocator to match it's value type).
 
-**Aliases**:
+#### Aliases:
 ```c++
 using json    = basic_json<char>;
 using wjson   = basic_json<wchar_t>;
@@ -26,6 +26,15 @@ protected: basic_json(basic_json&&)      = default;
 protected: ~basic_json() = default;
 ```
 
+**Members:**
+```c++
+template<typename From, typename To = variant>
+static constexpr bool inputable;
+```
+
 **Methods:**
+```c++
+
+```
 
 # rw::basic_json::variant
