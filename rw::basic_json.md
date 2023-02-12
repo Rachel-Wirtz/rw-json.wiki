@@ -4,15 +4,14 @@ struct basic_json;
 ```
 Contains the entire library, all its functions and objects.
 
-# Template Parameters
-
-## Char
+**Template Parameters**\
+`Char`\
 Defines which character type the entire library uses.
 
-## Traits
+`Traits`\
 Defines which character traits the entire library uses. Defaults to `std::char_traits<Char>`.
 
-## Allocator
+`Allocator`\
 Defines which allocator the entire library uses. Sub types might rebind the allocator from Char to their respective value type. Defaults to `std::allocator<Char>`.
 
 
@@ -108,7 +107,8 @@ template<typename T, typename StreamTraits> requires ((inputable<T, variant> || 
 static std::optional<std::exception> serialize(std::basic_ostream<Char, StreamTraits>& os, const T& value, bool use_indents = false, int indent_level = 0) noexcept;
 ```
 Serializes a value from a stream.
-### Parameters
+
+**Parameters**
 `std::basic_ostream& os`\
 Specifies the stream from which to read from. The stream's character type needs to match libraries [Char](#char) template parameter.
 
@@ -121,17 +121,19 @@ Defines if the output should be formatted (spaces, new lines, tabulators, etc.)
 `int indent_level`\
 If the output is specified to be formatted it specifies the starting indentation level. 1 indentation level = 1 tabulator.
 
-### Returns
+**Returns**\
 `std::optional<std::exception>`\
 Exceptions thrown in the serialization process are catched and returned, if any.
 
-## serialize
-Serializes a value from a string.
+***
+
 ```c++
 template<typename T, typename StringTraits, typename StringAllocator> requires ((inputable<T, variant> || writable<T>) && !std::is_pointer_v<T>)
 static std::optional<std::exception> serialize(std::basic_string<Char, StringTraits, StringAllocator>& str, const T& value, bool use_indents = false, int indent_level = 0) noexcept;
 ```
-### Parameters
+Serializes a value from a string.
+
+**Parameters**\
 `std::basic_string& str`\
 Specifies the string from which to read from. The strings's character type needs to match libraries [Char](#char) template parameter.
 
@@ -144,7 +146,7 @@ Defines if the output should be formatted (spaces, new lines, tabulators, etc.)
 `int indent_level`\
 If the output is specified to be formatted it specifies the starting indentation level. 1 indentation level = 1 tabulator.
 
-### Returns
+**Returns**\
 `std::optional<std::exception>`\
 Exceptions thrown in the serialization process are catched and returned, if any.
 
