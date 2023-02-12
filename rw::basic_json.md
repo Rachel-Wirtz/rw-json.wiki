@@ -1,5 +1,5 @@
 ```c++
-template<typename Char, typename Traits = std::char_traits<Char>, typename Allocator = std::allocator<Char>>
+template<typename Char, typename Traits = ..., typename Allocator = ...>
 struct basic_json;
 ```
 Contains the entire library, all its functions and objects.
