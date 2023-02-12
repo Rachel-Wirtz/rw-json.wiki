@@ -25,3 +25,7 @@ protected: basic_json(basic_json&&)      = default;
 ```c++
 protected: ~basic_json() = default;
 ```
+
+**Methods:**
+
+# rw::basic_json::variant
