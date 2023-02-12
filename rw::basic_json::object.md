@@ -1,0 +1,1 @@
+Defines the object value.
