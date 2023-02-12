@@ -3,6 +3,13 @@ struct null;
 ```
 Defines the "null" value.
 
+# Members
+`private`
+```c++
+std::nullptr_t _Value;
+```
+The stored value.
+
 # Methods
 
 ## operator<<
