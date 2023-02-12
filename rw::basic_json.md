@@ -20,7 +20,7 @@ Defines which allocator the entire library uses. Sub types might rebind the allo
 ## inputable
 `public` `static` `constexpr`
 ```c++
-template<typename From, typename To = variant>
+template<typename From, typename To = ...>
 static constexpr bool inputable;
 ```
 Concept to detect if a type `From` is mapped for input to the type `To`, so the following overload is defined:
@@ -31,7 +31,7 @@ To& operator<<(To&, const From&);
 ## outputable
 `public` `static` `constexpr`
 ```c++
-template<typename To, typename From = variant>
+template<typename To, typename From = ...>
 static constexpr bool outputable;
 ```
 Concept to detect if a type `To` is mapped for output from the type `From`, so the following overload is defined:
