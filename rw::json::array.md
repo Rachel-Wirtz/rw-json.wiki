@@ -133,6 +133,7 @@ Specifies the value to assign to. Has to match [is_native_array_output](https://
 The instance which was assigned from.
 
 ***
+
 `public` `const`
 ```c++
 template<typename T, size_type N>
@@ -147,6 +148,37 @@ Specifies the value to assign to. `T` has to match [is_mapped_output](https://gi
 **Returns**
 - `const basic_array&`\
 The instance which was assigned from.
+
+## operator[]
+`public` `const`
+```c++
+const value_type& operator[](size_type) const;
+```
+Enables access to elements by index. 
+
+**Parameters**
+1) `size_type`\
+Specifies the index of which value to access.
+
+**Returns**
+- `const value_type&`\
+Reference to the value at the given index.
+
+***
+
+`public`
+```c++
+value_type& operator[](size_type);
+```
+Enables access to elements by index. 
+
+**Parameters**
+1) `size_type`\
+Specifies the index of which value to access. Careful however, as indices greater than size will result in values to be inserted until the index provided is satisfied. Therefor calling this method providing the current size of the array, results in 1 element to be added.
+
+**Returns**
+- `value_type&`\
+Reference to the value at the given index.
 
 ## get
 `public` `const` `noexcept`
