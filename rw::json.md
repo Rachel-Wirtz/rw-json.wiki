@@ -3,57 +3,55 @@ namespace json;
 ```
 Contains the entire library, all its functions and objects.
 
-<a name="template-parameters">**Template Parameters**
-1) `Char`\
-Defines which character type the entire library uses.
-
-2) `Traits`\
-Defines which character traits the entire library uses. Defaults to `std::char_traits<Char>`.
-
-3) `Allocator`\
-Defines which allocator the entire library uses. Sub types might rebind the allocator from Char to their respective value type. Defaults to `std::allocator<Char>`.
-
-
 # Types
 
-## [array](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::array)
-`public` `struct`\
+## [basic_array](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::array)
+`class`\
 Defines the json array value type.
 
-## [boolean](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::boolean)
-`public` `struct`\
+## [basic_boolean](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::boolean)
+`class`\
 Defines the json boolean value type.
 
-## [null](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::null)
-`public` `struct`\
+## [basic_deserializer](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::deserializer)
+`class`\
+Deserializes values from json.
+
+## [basic_null](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::null)
+`class`\
 Defines the json null value type.
 
-## [number](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::number)
-`public` `struct`\
+## [basic_number](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::number)
+`class`\
 Defines the json number value type.
 
-## [object](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::object)
-`public` `struct`\
+## [basic_object](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::object)
+`class`\
 Defines the json object value type.
 
-## [reader](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::reader)
-`public` `struct`\
+## [basic_reader](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::reader)
+`class`\
 Defines the json reading grammar for all value types.
 
-## [string](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::string)
-`public` `struct`\
+## [basic_serializer](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::string)
+`class`\
+Serializes values into json.
+
+## [basic_string](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::string)
+`class`\
 Defines the json string value type.
 
-## [variant](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::variant)
-`public` `struct`\
+## [basic_variant](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::variant)
+`class`\
 Defines a combined type for all json value types.
 
-## [writer](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::writer)
-`public` `struct`\
+## [basic_writer](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::writer)
+`class`\
 Defines the json writing grammar for all value types.
 
+# Aliases
 
-# Members
+# Concepts
 
 ## inputable
 `public` `static` `constexpr`
