@@ -92,15 +92,6 @@ using const_iterator = typename aliased_type::const_iterator;
 ```
 Adopts const_iterator from aliased_type.
 
-# Members
-
-## _Value
-`private`
-```c++
-aliased_type _Value{};
-```
-Represents the stored value.
-
 # Methods
 
 ## operator<<
