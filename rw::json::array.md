@@ -1,12 +1,6 @@
 ```c++
 template<typename Char, typename Traits, typename Allocator>
 class basic_array;
-
-using array    = basic_array<char>;
-using warray   = basic_array<wchar_t>;
-using u8array  = basic_array<char8_t>;
-using u16array = basic_array<char16_t>;
-using u32array = basic_array<char32_t>;
 ```
 Defines the array value type.
 
