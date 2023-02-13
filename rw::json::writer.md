@@ -21,22 +21,6 @@ Defines which character traits to use. Defaults to `std::char_traits<Char>`.
 ## Allocator
 Defines which allocator to use. Defaults to `std::allocator<Char>`.
 
-# Members
-
-## _WithIndentation
-`private`
-```c++
-bool _WithIndentation{ false };
-```
-Stores a switch to determine whether the output is to be formatted.
-
-## _Indentation
-`private`
-```c++
-int _Indentation{ 0 };
-```
-Stores a counter to determine the current level of indentation. One level of indentation represents one tabulator in the output.
-
 # Methods
 
 ## basic_writer
