@@ -72,15 +72,6 @@ using aliased_type = std::variant<null_type, string_type, number_type, array_typ
 ```
 Represents the type which is used internally.
 
-# Members
-
-## _Value
-`private`
-```c++
-aliased_type _Value{ null_type{} };
-```
-Represents the stored value.
-
 # Methods
 
 ## operator<<
