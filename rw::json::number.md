@@ -10,6 +10,17 @@ using u32number = basic_number<char32_t>;
 ```
 Defines the number value type.
 
+# Template Arguments
+
+## Char
+Defines which character type to use.
+
+## Traits
+Defines which character traits to use. Defaults to `std::char_traits<Char>`.
+
+## Allocator
+Defines which allocator to use. Defaults to `std::allocator<Char>`.
+
 # Aliases
 
 ## aliased_type
