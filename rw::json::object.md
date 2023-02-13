@@ -92,7 +92,7 @@ Creates the input mapping for certain types to be recognized as object.
 
 **Parameters**
 1) `const T&`\
-Specifies the value to assign. Has to match [is_native_object_input](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_object_input) requirements.
+Specifies the value to assign. Has to match [is_default_object_input](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_default_object_input) requirements.
 
 **Returns**
 - `basic_object&`\
@@ -107,7 +107,7 @@ Creates the output mapping for certain types to be recognized as object.
 
 **Parameters**
 1) `T&`\
-Specifies the value to assign to. Has to match [is_native_object_output](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_object_output) requirements.
+Specifies the value to assign to. Has to match [is_default_object_output](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_default_object_output) requirements.
 
 **Returns**
 - `const basic_object&`\
