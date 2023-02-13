@@ -74,7 +74,7 @@ Creates the input mapping for certain types to be recognized as variant alternat
 
 **Parameters**
 1) `const T&`\
-Specifies the value to assign. Has to match [is_native_variant_input](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_variant_input) requirements.
+Specifies the value to assign. Has to match [is_default_variant_input](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_default_variant_input) requirements.
 
 **Returns**
 - `basic_variant&`\
@@ -90,7 +90,7 @@ Ensures an automatic mapping of any type against it's corresponding `std::unique
 
 **Parameters**
 1) `const std::unique_ptr<T, Deleter>&`\
-Specifies the value to assign. `T` Has to match [is_native_variant_input](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_variant_input) requirements.
+Specifies the value to assign. `T` Has to match [is_default_variant_input](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_default_variant_input) requirements.
 
 **Returns**
 - `basic_variant&`\
@@ -106,7 +106,7 @@ Ensures an automatic mapping of any type against it's corresponding `std::shared
 
 **Parameters**
 1) `const std::shared_ptr<T>&`\
-Specifies the value to assign. `T` Has to match [is_native_variant_input](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_variant_input) requirements.
+Specifies the value to assign. `T` Has to match [is_default_variant_input](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_default_variant_input) requirements.
 
 **Returns**
 - `basic_variant&`\
@@ -121,7 +121,7 @@ Creates the output mapping for certain types to be recognized as variant alterna
 
 **Parameters**
 1) `T&`\
-Specifies the value to assign. Has to match [is_native_variant_output](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_variant_output) requirements.
+Specifies the value to assign. Has to match [is_default_variant_output](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_default_variant_output) requirements.
 
 **Returns**
 - `const basic_variant&`\
@@ -137,7 +137,7 @@ Ensures an automatic mapping of any type against it's corresponding `std::unique
 
 **Parameters**
 1) `std::unique_ptr<T, Deleter>&`\
-Specifies the value to assign to. `T` Has to match [is_native_variant_output](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_variant_output) requirements.
+Specifies the value to assign to. `T` Has to match [is_default_variant_output](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_default_variant_output) requirements.
 
 **Returns**
 - `const basic_variant&`\
@@ -153,7 +153,7 @@ Ensures an automatic mapping of any type against it's corresponding `std::shared
 
 **Parameters**
 1) `std::shared_ptr<T>&`\
-Specifies the value to assign to. `T` Has to match [is_native_variant_output](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_variant_output) requirements.
+Specifies the value to assign to. `T` Has to match [is_default_variant_output](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_default_variant_output) requirements.
 
 **Returns**
 - `const basic_variant&`\
