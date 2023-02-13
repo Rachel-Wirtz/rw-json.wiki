@@ -125,7 +125,12 @@ template<
     typename Traits = std::char_traits<Char>, 
     typename Allocator = std::allocator<Char>
 >
-inline std::optional<std::exception> serialize(std::basic_ostream<Char, Traits>&, const T&, bool = false, int = 0) noexcept;
+inline std::optional<std::exception> serialize(
+    std::basic_ostream<Char, Traits>&, 
+    const T&, 
+    bool = false, 
+    int = 0
+) noexcept;
 ```
 Offers simple serialization of a type into a stream.
 
@@ -154,7 +159,12 @@ template<
     typename Traits = std::char_traits<Char>, 
     typename Allocator = std::allocator<Char>
 >
-inline std::optional<std::exception> serialize(std::basic_string<Char, Traits, Allocator>&, const T&, bool = false, int = 0) noexcept;
+inline std::optional<std::exception> serialize(
+    std::basic_string<Char, Traits, Allocator>&, 
+    const T&, 
+    bool = false, 
+    int = 0
+) noexcept;
 ```
 Offers simple serialization of a type into a string.
 
@@ -183,7 +193,10 @@ template<
     typename Traits = std::char_traits<Char>, 
     typename Allocator = std::allocator<Char>
 >
-inline std::optional<std::exception> serialize(std::basic_istream<Char, Traits>&, T&) noexcept;
+inline std::optional<std::exception> deserialize(
+    std::basic_istream<Char, Traits>&, 
+    T&
+) noexcept;
 ```
 Offers simple deserialization of a type from a stream.
 
@@ -207,7 +220,10 @@ template<
     typename Traits = std::char_traits<Char>, 
     typename Allocator = std::allocator<Char>
 >
-inline std::optional<std::exception> serialize(const std::basic_string<Char, Traits, Allocator>&, T&) noexcept;
+inline std::optional<std::exception> deserialize(
+    const std::basic_string<Char, Traits, Allocator>&, 
+    T&
+) noexcept;
 ```
 Offers simple deserialization of a type from a string.
 
