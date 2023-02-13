@@ -115,6 +115,113 @@ using u32writer = basic_writer<char32_t>;
 ```
 Defines the json writing grammar for all value types.
 
+# Functions
+
+## serialize
+```cpp
+template<
+    typename T, 
+    typename Char, 
+    typename Traits = std::char_traits<Char>, 
+    typename Allocator = std::allocator<Char>
+>
+inline std::optional<std::exception> serialize(std::basic_ostream<Char, Traits>&, const T&, bool = false, int = 0) noexcept;
+```
+Offers simple serialization of a type into a stream.
+
+**Parameters**
+1) `std::basic_ostream<Char, Traits>&`\
+Reference to the stream to use for writing.
+
+2) `const T&`\
+Reference to the value to serialize. Has to fulfill [is_serializable](#is_serializable) requirements.
+
+3) `bool`\
+Determines if the output should be formatted. Defaults to `false`.
+
+4) `int`\
+Determines the initial indentation level to use (1 level = 1 tabulator). Defaults to `0`.
+
+**Returns**
+- `std::optional<std::exception>`\
+Optional error value.
+
+***
+```cpp
+template<
+    typename T, 
+    typename Char, 
+    typename Traits = std::char_traits<Char>, 
+    typename Allocator = std::allocator<Char>
+>
+inline std::optional<std::exception> serialize(std::basic_string<Char, Traits, Allocator>&, const T&, bool = false, int = 0) noexcept;
+```
+Offers simple serialization of a type into a string.
+
+**Parameters**
+1) `std::basic_string<Char, Traits, Allocator>&`\
+Reference to the string to use for writing.
+
+2) `const T&`\
+Reference to the value to serialize. Has to fulfill [is_serializable](#is_serializable) requirements.
+
+3) `bool`\
+Determines if the output should be formatted. Defaults to `false`.
+
+4) `int`\
+Determines the initial indentation level to use (1 level = 1 tabulator). Defaults to `0`.
+
+**Returns**
+- `std::optional<std::exception>`\
+Optional error value.
+
+## deserialize
+```cpp
+template<
+    typename T, 
+    typename Char, 
+    typename Traits = std::char_traits<Char>, 
+    typename Allocator = std::allocator<Char>
+>
+inline std::optional<std::exception> serialize(std::basic_istream<Char, Traits>&, T&) noexcept;
+```
+Offers simple deserialization of a type from a stream.
+
+**Parameters**
+1) `std::basic_istream<Char, Traits>&`\
+Reference to the stream to use for reading.
+
+2) `T&`\
+Reference to the value to deserialize. Has to fulfill [is_deserializable](#is_deserializable) requirements.
+
+**Returns**
+- `std::optional<std::exception>`\
+Optional error value.
+
+***
+
+```cpp
+template<
+    typename T, 
+    typename Char, 
+    typename Traits = std::char_traits<Char>, 
+    typename Allocator = std::allocator<Char>
+>
+inline std::optional<std::exception> serialize(const std::basic_string<Char, Traits, Allocator>&, T&) noexcept;
+```
+Offers simple deserialization of a type from a string.
+
+**Parameters**
+1) `const std::basic_string<Char, Traits, Allocator>&`\
+Reference to the string to use for reading.
+
+2) `T&`\
+Reference to the value to deserialize. Has to fulfill [is_deserializable](#is_deserializable) requirements.
+
+**Returns**
+- `std::optional<std::exception>`\
+Optional error value.
+
 # Traits
 
 ## rebind_alloc
