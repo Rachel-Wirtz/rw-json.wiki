@@ -8,7 +8,7 @@ using u8reader  = basic_reader<char8_t>;
 using u16reader = basic_reader<char16_t>;
 using u32reader = basic_reader<char32_t>;
 ```
-Defines the grammar for when data is serialized into json.
+Defines the grammar for when data is deserialized from json.
 
 # Template Arguments
 
@@ -31,18 +31,18 @@ std::basic_istream<Char, DontCare...>& operator()(
     typename basic_null<Char, Traits, Allocator>::aliased_type&
 ) const;
 ```
-Serializes a null value into json.
+Deserializes a null value into json.
 
 **Parameters**
 1) `std::basic_istream<Char, DontCare...>&`\
-The stream to use for writing.
+The stream to use for reading.
 
 2) `typename basic_null<Char, Traits, Allocator>::aliased_type&`\
-The value to be serialized. Note that this is raw serialization and we expect the underlying type.
+The value to be deserialized. Note that this is raw deserialization and we expect the underlying type.
 
 **Returns**
 - `std::basic_istream<Char, DontCare...>&`\
-Reference to the stream used for writing.
+Reference to the stream used for reading.
 
 ***
 
@@ -53,18 +53,18 @@ std::basic_istream<Char, DontCare...>& operator()(
     typename basic_string<Char, Traits, Allocator>::aliased_type&
 ) const;
 ```
-Serializes a string value into json.
+Deserializes a string value into json.
 
 **Parameters**
 1) `std::basic_istream<Char, DontCare...>&`\
-The stream to use for writing.
+The stream to use for reading.
 
 2) `typename basic_string<Char, Traits, Allocator>::aliased_type&`\
-The value to be serialized. Note that this is raw serialization and we expect the underlying type.
+The value to be deserialized. Note that this is raw deserialization and we expect the underlying type.
 
 **Returns**
 - `std::basic_istream<Char, DontCare...>&`\
-Reference to the stream used for writing.
+Reference to the stream used for reading.
 
 ***
 
@@ -75,18 +75,18 @@ std::basic_istream<Char, DontCare...>& operator()(
     typename basic_number<Char, Traits, Allocator>::aliased_type&
 ) const;
 ```
-Serializes a number value into json.
+Deserializes a number value into json.
 
 **Parameters**
 1) `std::basic_istream<Char, DontCare...>&`\
-The stream to use for writing.
+The stream to use for reading.
 
 2) `typename basic_number<Char, Traits, Allocator>::aliased_type&`\
-The value to be serialized. Note that this is raw serialization and we expect the underlying type.
+The value to be deserialized. Note that this is raw deserialization and we expect the underlying type.
 
 **Returns**
 - `std::basic_istream<Char, DontCare...>&`\
-Reference to the stream used for writing.
+Reference to the stream used for reading.
 
 ***
 
@@ -97,18 +97,18 @@ std::basic_istream<Char, DontCare...>& operator()(
     typename basic_array<Char, Traits, Allocator>::aliased_type&
 ) const;
 ```
-Serializes an array value into json.
+Deserializes an array value into json.
 
 **Parameters**
 1) `std::basic_istream<Char, DontCare...>&`\
-The stream to use for writing.
+The stream to use for reading.
 
 2) `typename basic_array<Char, Traits, Allocator>::aliased_type&`\
-The value to be serialized. Note that this is raw serialization and we expect the underlying type.
+The value to be deserialized. Note that this is raw deserialization and we expect the underlying type.
 
 **Returns**
 - `std::basic_istream<Char, DontCare...>&`\
-Reference to the stream used for writing.
+Reference to the stream used for reading.
 
 ***
 
@@ -119,18 +119,18 @@ std::basic_istream<Char, DontCare...>& operator()(
     typename basic_object<Char, Traits, Allocator>::aliased_type&
 ) const;
 ```
-Serializes an object value into json.
+Deserializes an object value into json.
 
 **Parameters**
 1) `std::basic_istream<Char, DontCare...>&`\
-The stream to use for writing.
+The stream to use for reading.
 
 2) `typename basic_object<Char, Traits, Allocator>::aliased_type&`\
-The value to be serialized. Note that this is raw serialization and we expect the underlying type.
+The value to be deserialized. Note that this is raw deserialization and we expect the underlying type.
 
 **Returns**
 - `std::basic_istream<Char, DontCare...>&`\
-Reference to the stream used for writing.
+Reference to the stream used for reading.
 
 ***
 
@@ -141,18 +141,18 @@ std::basic_istream<Char, DontCare...>& operator()(
     typename basic_boolean<Char, Traits, Allocator>::aliased_type&
 ) const;
 ```
-Serializes a boolean value into json.
+Deserializes a boolean value into json.
 
 **Parameters**
 1) `std::basic_istream<Char, DontCare...>&`\
-The stream to use for writing.
+The stream to use for reading.
 
 2) `typename basic_boolean<Char, Traits, Allocator>::aliased_type&`\
-The value to be serialized. Note that this is raw serialization and we expect the underlying type.
+The value to be deserialized. Note that this is raw deserialization and we expect the underlying type.
 
 **Returns**
 - `std::basic_istream<Char, DontCare...>&`\
-Reference to the stream used for writing.
+Reference to the stream used for reading.
 
 ***
 
@@ -163,15 +163,15 @@ std::basic_istream<Char, DontCare...>& operator()(
     typename basic_variant<Char, Traits, Allocator>::aliased_type&
 ) const;
 ```
-Serializes a variant value into json.
+Deserializes a variant value into json.
 
 **Parameters**
 1) `std::basic_istream<Char, DontCare...>&`\
-The stream to use for writing.
+The stream to use for reading.
 
 2) `typename basic_variant<Char, Traits, Allocator>::aliased_type&`\
-The value to be serialized. Note that this is raw serialization and we expect the underlying type.
+The value to be deserialized. Note that this is raw deserialization and we expect the underlying type.
 
 **Returns**
 - `std::basic_istream<Char, DontCare...>&`\
-Reference to the stream used for writing.
+Reference to the stream used for reading.
