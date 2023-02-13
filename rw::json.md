@@ -117,6 +117,59 @@ Defines the json writing grammar for all value types.
 
 # Functions
 
+## deserialize
+```cpp
+template<
+    typename T, 
+    typename Char, 
+    typename Traits = std::char_traits<Char>, 
+    typename Allocator = std::allocator<Char>
+>
+inline std::optional<std::exception> deserialize(
+    std::basic_istream<Char, Traits>&, 
+    T&
+) noexcept;
+```
+Offers simple deserialization of a type from a stream.
+
+**Parameters**
+1) `std::basic_istream<Char, Traits>&`\
+Reference to the stream to use for reading.
+
+2) `T&`\
+Reference to the value to deserialize. Has to fulfill [is_deserializable](#is_deserializable) requirements.
+
+**Returns**
+- `std::optional<std::exception>`\
+Optional error value.
+
+***
+
+```cpp
+template<
+    typename T, 
+    typename Char, 
+    typename Traits = std::char_traits<Char>, 
+    typename Allocator = std::allocator<Char>
+>
+inline std::optional<std::exception> deserialize(
+    const std::basic_string<Char, Traits, Allocator>&, 
+    T&
+) noexcept;
+```
+Offers simple deserialization of a type from a string.
+
+**Parameters**
+1) `const std::basic_string<Char, Traits, Allocator>&`\
+Reference to the string to use for reading.
+
+2) `T&`\
+Reference to the value to deserialize. Has to fulfill [is_deserializable](#is_deserializable) requirements.
+
+**Returns**
+- `std::optional<std::exception>`\
+Optional error value.
+
 ## serialize
 ```cpp
 template<
@@ -185,59 +238,6 @@ Determines the initial indentation level to use (1 level = 1 tabulator). Default
 - `std::optional<std::exception>`\
 Optional error value.
 
-## deserialize
-```cpp
-template<
-    typename T, 
-    typename Char, 
-    typename Traits = std::char_traits<Char>, 
-    typename Allocator = std::allocator<Char>
->
-inline std::optional<std::exception> deserialize(
-    std::basic_istream<Char, Traits>&, 
-    T&
-) noexcept;
-```
-Offers simple deserialization of a type from a stream.
-
-**Parameters**
-1) `std::basic_istream<Char, Traits>&`\
-Reference to the stream to use for reading.
-
-2) `T&`\
-Reference to the value to deserialize. Has to fulfill [is_deserializable](#is_deserializable) requirements.
-
-**Returns**
-- `std::optional<std::exception>`\
-Optional error value.
-
-***
-
-```cpp
-template<
-    typename T, 
-    typename Char, 
-    typename Traits = std::char_traits<Char>, 
-    typename Allocator = std::allocator<Char>
->
-inline std::optional<std::exception> deserialize(
-    const std::basic_string<Char, Traits, Allocator>&, 
-    T&
-) noexcept;
-```
-Offers simple deserialization of a type from a string.
-
-**Parameters**
-1) `const std::basic_string<Char, Traits, Allocator>&`\
-Reference to the string to use for reading.
-
-2) `T&`\
-Reference to the value to deserialize. Has to fulfill [is_deserializable](#is_deserializable) requirements.
-
-**Returns**
-- `std::optional<std::exception>`\
-Optional error value.
-
 # Traits
 
 ## rebind_alloc
@@ -251,78 +251,6 @@ using rebind_alloc_t = typename rebind_alloc<Allocator, T>::type;
 Used to rebind allocators.
 
 # Concepts
-
-## is_input
-```c++
-template<typename T>
-concept is_input;
-```
-Defines the requirements for a type to be used as input to the json library.
-
-**Requirements are fulfilled if:**
-* `T` is default constructible
-* `T` is move constructible
-* `T` is move assignable
-
-## is_output
-```c++
-template<typename T>
-concept is_output;
-```
-Defines the requirements for a type to be used for output from the json library.
-
-**Requirements are fulfilled if:**
-* `T` is default constructible
-* `T` is move constructible
-* `T` is move assignable
-
-## is_user_input
-```c++
-template<typename In, typename Out>
-concept is_user_input;
-```
-Determines if `Out` can take input from `In`.
-
-**Requirements are fulfilled if:**
-* `In` fulfills [is_input](#is_input) requirements
-* `Out& operator<<(const In&)` or `Out& operator<<(Out&, const In&)` is defined
-
-**Example**
-
-Many requirements in the library express that a type has to fulfill [is_user_input](#is_user_input) against [variant](#variant). Variant in this context is meant literally. A user type doesn't have to use [variant](#variant). It just needs to provide one mapping for one of the library value types, because [variant](#variant) is mapped automatically in the same time. In the following example, we fullfill [is_user_input](#is_user_input) against [object](#object), but automatically also against [variant](#variant).
-```c++
-struct MyType { 
-    int x{};
-    friend rw::json::object& operator<<(rw::json::object& obj, const MyType& myType) {
-        obj["x"] << myType.x;
-        return obj;
-    }
-};
-```
-
-## is_user_output
-```c++
-template<typename Out, typename In>
-concept is_user_output;
-```
-Determines if `Out` can take output from `In`.
-
-**Requirements are fulfilled if:**
-* `Out` fulfills [is_output](#is_output) requirements
-* `const In& operator>>(Out&)` is defined or `const In& operator>>(const In&, Out&)`
-
-**Example**
-
-Many requirements in the library express that a type has to fulfill [is_user_output](#is_user_output) against [variant](#variant). Variant in this context is meant literally. A user type doesn't have to use [variant](#variant). It just needs to provide one mapping for one of the library value types, because [variant](#variant) is mapped automatically in the same time. In the following example, we fullfill [is_user_output](#is_user_output) against [object](#object), but automatically also against [variant](#variant).
-```c++
-struct MyType { 
-    int x{};
-    friend const rw::json::object& operator>>(const rw::json::object& obj, MyType& myType) {       
-        obj["x"] >> myType.x;
-        return obj;
-    }
-};
-```
 
 ## is_default_array_input
 ```c++
@@ -480,25 +408,40 @@ Defines the requirements for a type to be used as output from `JVariant` which i
 **Requirements are fulfilled if:**
 * `T` fullfills [is_user_output](#is_user_output) against any of the value types
 
-## is_variant_alternative
-```c++
-template<typename T, typename JVariant>
-concept is_variant_alternative;
-```
-Determines if `T` is a type storable by `JVariant` which is set according to the template specialization used for [variant](#variant).
-
-**Requirements are fulfilled if:**
-* `T` is one of [array](#array), [boolean](#boolean), [null](#null), [number](#number), [object](#object) or [string](#string)
-
-## is_writable
+## is_deserializable
 ```c++
 template<typename T, typename Char, typename Traits, typename Allocator>
-concept is_writable;
+concept is_deserializable;
 ```
-Determines if `T` can be used with [writer](#writer).
+Determines if `T` can be used with [deserializer](#deserializer).
 
 **Requirements are fulfilled if:**
-* `basic_ostream<Char, Traits>& basic_writer<Char, Traits, Allocator>::operator()(basic_ostream<Char, Traits>&, const T&)` is defined
+* `T` fulfills [is_readable](#is_readable) **or** [is_user_output](#is_user_output) requirements
+* `T` is not a pointer or C-Style array type
+
+## is_input
+```c++
+template<typename T>
+concept is_input;
+```
+Defines the requirements for a type to be used as input to the json library.
+
+**Requirements are fulfilled if:**
+* `T` is default constructible
+* `T` is move constructible
+* `T` is move assignable
+
+## is_output
+```c++
+template<typename T>
+concept is_output;
+```
+Defines the requirements for a type to be used for output from the json library.
+
+**Requirements are fulfilled if:**
+* `T` is default constructible
+* `T` is move constructible
+* `T` is move assignable
 
 ## is_readable
 ```c++
@@ -521,13 +464,70 @@ Determines if `T` can be used with [serializer](#serializer).
 * `T` fulfills [is_writable](#is_writable) **or** [is_user_input](#is_user_input) requirements
 * `T` is not a pointer or C-Style array type
 
-## is_deserializable
+## is_user_input
 ```c++
-template<typename T, typename Char, typename Traits, typename Allocator>
-concept is_deserializable;
+template<typename In, typename Out>
+concept is_user_input;
 ```
-Determines if `T` can be used with [deserializer](#deserializer).
+Determines if `Out` can take input from `In`.
 
 **Requirements are fulfilled if:**
-* `T` fulfills [is_readable](#is_readable) **or** [is_user_output](#is_user_output) requirements
-* `T` is not a pointer or C-Style array type
+* `In` fulfills [is_input](#is_input) requirements
+* `Out& operator<<(const In&)` or `Out& operator<<(Out&, const In&)` is defined
+
+**Example**
+
+Many requirements in the library express that a type has to fulfill [is_user_input](#is_user_input) against [variant](#variant). Variant in this context is meant literally. A user type doesn't have to use [variant](#variant). It just needs to provide one mapping for one of the library value types, because [variant](#variant) is mapped automatically in the same time. In the following example, we fullfill [is_user_input](#is_user_input) against [object](#object), but automatically also against [variant](#variant).
+```c++
+struct MyType { 
+    int x{};
+    friend rw::json::object& operator<<(rw::json::object& obj, const MyType& myType) {
+        obj["x"] << myType.x;
+        return obj;
+    }
+};
+```
+
+## is_user_output
+```c++
+template<typename Out, typename In>
+concept is_user_output;
+```
+Determines if `Out` can take output from `In`.
+
+**Requirements are fulfilled if:**
+* `Out` fulfills [is_output](#is_output) requirements
+* `const In& operator>>(Out&)` is defined or `const In& operator>>(const In&, Out&)`
+
+**Example**
+
+Many requirements in the library express that a type has to fulfill [is_user_output](#is_user_output) against [variant](#variant). Variant in this context is meant literally. A user type doesn't have to use [variant](#variant). It just needs to provide one mapping for one of the library value types, because [variant](#variant) is mapped automatically in the same time. In the following example, we fullfill [is_user_output](#is_user_output) against [object](#object), but automatically also against [variant](#variant).
+```c++
+struct MyType { 
+    int x{};
+    friend const rw::json::object& operator>>(const rw::json::object& obj, MyType& myType) {       
+        obj["x"] >> myType.x;
+        return obj;
+    }
+};
+```
+
+## is_variant_alternative
+```c++
+template<typename T, typename JVariant>
+concept is_variant_alternative;
+```
+Determines if `T` is a type storable by `JVariant` which is set according to the template specialization used for [variant](#variant).
+
+**Requirements are fulfilled if:**
+* `T` is one of [array](#array), [boolean](#boolean), [null](#null), [number](#number), [object](#object) or [string](#string)
+
+## is_writable
+```c++
+template<typename T, typename Char, typename Traits, typename Allocator>
+concept is_writable;
+```
+Determines if `T` can be used with [writer](#writer).
+
+**Requirements are fulfilled if:**
+* `basic_ostream<Char, Traits>& basic_writer<Char, Traits, Allocator>::operator()(basic_ostream<Char, Traits>&, const T&)` is defined
