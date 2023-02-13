@@ -117,6 +117,30 @@ Defines the json writing grammar for all value types.
 
 # Concepts
 
+## is_input
+```c++
+template<typename T>
+concept is_input;
+```
+Defines the basic requirements for a type to be used as input to the json library.
+
+**Requirements are fulfilled if:**
+* `T` is default constructible
+* `T` is move constructible
+* `T` is move assignable
+
+## is_output
+```c++
+template<typename T>
+concept is_output;
+```
+Defines the basic requirements for a type to be used for output from the json library.
+
+**Requirements are fulfilled if:**
+* `T` is default constructible
+* `T` is move constructible
+* `T` is move assignable
+
 ## is_mapped_input
 ```c++
 template<typename In, typename Out>
@@ -125,16 +149,18 @@ concept is_mapped_input;
 Determines if `Out` can take input from `In`.
 
 **Requirements are fulfilled if:**
+* `In` fulfills [is_input](#is_input) requirements
 * `Out& operator<<(const In&)` or `Out& operator<<(Out&, const In&)` is defined
 
 **Example**
 
-Many requirements in the library express that a type has to fulfill [is_mapped_input](#is_mapped_input) against [basic_variant](#basic_variant). Variant in this context is meant literally. A user type doesn't have to use [basic_variant](#basic_variant). It just needs to provide one mapping for one of the library value types, because [basic_variant](#basic_variant) is mapped automatically in the same time:
+Many requirements in the library express that a type has to fulfill [is_mapped_input](#is_mapped_input) against [basic_variant](#basic_variant). Variant in this context is meant literally. A user type doesn't have to use [basic_variant](#basic_variant). It just needs to provide one mapping for one of the library value types, because [basic_variant](#basic_variant) is mapped automatically in the same time. In the following example, we fullfill [is_mapped_input](#is_mapped_input) against [object](#basic_object), but automatically also against [variant](#basic_variant).
 ```c++
 struct MyType { 
-    ... 
-    friend rw::json::object& operator<<(rw::json::object&, const MyType&) {
-        ...
+    int x{};
+    friend rw::json::object& operator<<(rw::json::object& obj, const MyType& myType) {
+        obj["x"] << myType.x;
+        return obj;
     }
 };
 ```
@@ -147,65 +173,43 @@ concept is_mapped_output;
 Determines if `Out` can take output from `In`.
 
 **Requirements are fulfilled if:**
+* `Out` fulfills [is_output](#is_output) requirements
 * `const In& operator>>(Out&)` is defined or `const In& operator>>(const In&, Out&)`
 
 **Example**
 
-Many requirements in the library express that a type has to fulfill [is_mapped_output](#is_mapped_output) against [basic_variant](#basic_variant). Variant in this context is meant literally. A user type doesn't have to use [basic_variant](#basic_variant). It just needs to provide one mapping for one of the library value types, because [basic_variant](#basic_variant) is mapped automatically in the same time:
+Many requirements in the library express that a type has to fulfill [is_mapped_output](#is_mapped_output) against [basic_variant](#basic_variant). Variant in this context is meant literally. A user type doesn't have to use [basic_variant](#basic_variant). It just needs to provide one mapping for one of the library value types, because [basic_variant](#basic_variant) is mapped automatically in the same time. In the following example, we fullfill [is_mapped_input](#is_mapped_input) against [object](#basic_object), but automatically also against [variant](#basic_variant).
 ```c++
 struct MyType { 
-    ... 
-    friend const rw::json::object& operator>>(const rw::json::object&, MyType&) {
-        ...
+    int x{};
+    friend const rw::json::object& operator>>(const rw::json::object& obj, MyType& myType) {       
+        obj["x"] >> myType.x;
+        return obj;
     }
 };
 ```
 
-## is_native_input
-```c++
-template<typename T>
-concept is_native_input;
-```
-Defines the basic requirements for a type to be used as input to the json library.
-
-**Requirements are fulfilled if:**
-* `T` is default constructible
-* `T` is move constructible
-* `T` is move assignable
-
-## is_native_output
-```c++
-template<typename T>
-concept is_native_output;
-```
-Defines the basic requirements for a type to be used as output from the json library.
-
-**Requirements are fulfilled if:**
-* `T` is default constructible
-* `T` is move constructible
-* `T` is move assignable
-
-## is_native_array_input
+## is_default_array_input
 ```c++
 template<typename T, typename JArray>
-concept is_native_array_input;
+concept is_default_array_input;
 ```
 Defines the basic requirements for a type to be used as input to `JArray` which is set according to the template spezialization used for [basic_array](#basic_array).
 
 **Requirements are fulfilled if:**
-* `T` fulfills [is_native_input](#is_native_input) requirements
+* `T` fulfills [is_input](#is_input) requirements
 * `T` is a container with `begin` and `end` methods and defines a `value_type` alias
 * `T::value_type` fulfills [is_mapped_input](#is_mapped_input) requirements against [basic_variant](#basic_variant)
 
-## is_native_array_output
+## is_default_array_output
 ```c++
 template<typename T, typename JArray>
-concept is_native_array_output;
+concept is_default_array_output;
 ```
 Defines the basic requirements for a type to be used as ouput from `JArray` which is set according to the template spezialization used for [basic_array](#basic_array).
 
 **Requirements are fulfilled if:**
-* `T` fulfills [is_native_output](#is_native_output) requirements
+* `T` fulfills [is_output](#is_output) requirements
 * `T` is a container with `begin` and `end` methods and defines a `value_type` alias
 * `T` defines `T::value_type& emplace_back()`
 * `T::value_type` fulfills [is_mapped_output](#is_mapped_output) requirements against [basic_variant](#basic_variant)
