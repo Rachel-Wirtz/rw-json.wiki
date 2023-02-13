@@ -117,46 +117,95 @@ Defines the json writing grammar for all value types.
 
 # Concepts
 
-## inputable
-`public` `static` `constexpr`
+## is_mapped_input
 ```c++
-template<typename From, typename To = ...>
-static constexpr bool inputable;
+template<typename In, typename Out>
+concept is_mapped_input;
 ```
-Concept to detect if a type `From` is mapped for input to the type `To`, so the following overload is defined:
+Determines if `Out` can take input from `In`.
+
+**Requirements are fulfilled if:**
+* `Out& operator<<(const In&)` or `Out& operator<<(Out&, const In&)` is defined
+
+**Example**
+
+Many requirements in the library express that a type has to fulfill [is_mapped_input](#is_mapped_input) against [basic_variant](#basic_variant). Variant in this context is meant literally. A user type doesn't have to use [basic_variant](#basic_variant). It just needs to provide one mapping for one of the library value types, because [basic_variant](#basic_variant) is mapped automatically in the same time:
 ```c++
-To& operator<<(To&, const From&);
+struct MyType { 
+    ... 
+    friend rw::json::object& operator<<(rw::json::object&, const MyType&) {
+        ...
+    }
+};
 ```
 
-## outputable
-`public` `static` `constexpr`
+## is_mapped_output
 ```c++
-template<typename To, typename From = ...>
-static constexpr bool outputable;
+template<typename Out, typename In>
+concept is_mapped_output;
 ```
-Concept to detect if a type `To` is mapped for output from the type `From`, so the following overload is defined:
+Determines if `Out` can take output from `In`.
+
+**Requirements are fulfilled if:**
+* `const In& operator>>(Out&)` is defined or `const In& operator>>(const In&, Out&)`
+
+**Example**
+
+Many requirements in the library express that a type has to fulfill [is_mapped_output](#is_mapped_output) against [basic_variant](#basic_variant). Variant in this context is meant literally. A user type doesn't have to use [basic_variant](#basic_variant). It just needs to provide one mapping for one of the library value types, because [basic_variant](#basic_variant) is mapped automatically in the same time:
 ```c++
-const From& operator>>(const From&, To&);
+struct MyType { 
+    ... 
+    friend const rw::json::object& operator>>(const rw::json::object&, MyType&) {
+        ...
+    }
+};
 ```
 
-## writable
-`public` `static` `constexpr`
+## is_native_input
 ```c++
 template<typename T>
-static constexpr bool writable;
+concept is_native_input;
 ```
-Concept to detect if type `T` has known json grammar for writing, so the following overload is defined:
-```c++
-std::basic_ostream& writer::operator()(std::basic_ostream&, const T&) const;
-```
+Defines the basic requirements for a type to be used as input to the json library.
 
-## readable
-`public` `static` `constexpr`
+**Requirements are fulfilled if:**
+* `T` is default constructible
+* `T` is move constructible
+* `T` is move assignable
+
+## is_native_output
 ```c++
 template<typename T>
-static constexpr bool readable;
+concept is_native_output;
 ```
-Concept to detect if type `T` has known json grammar for reading, so the following overload is defined:
+Defines the basic requirements for a type to be used as output from the json library.
+
+**Requirements are fulfilled if:**
+* `T` is default constructible
+* `T` is move constructible
+* `T` is move assignable
+
+## is_native_array_input
 ```c++
-std::basic_istream& reader::operator()(std::basic_istream&, T&) const;
+template<typename T, typename JArray>
+concept is_native_array_input;
 ```
+Defines the basic requirements for a type to be used as input to `JArray` which is set according to the template spezialization used for [basic_array](#basic_array).
+
+**Requirements are fulfilled if:**
+* `T` fulfills [is_native_input](#is_native_input) requirements
+* `T` is a container with `begin` and `end` methods and defines a `value_type` alias
+* `T::value_type` fulfills [is_mapped_input](#is_mapped_input) requirements against [basic_variant](#basic_variant)
+
+## is_native_array_output
+```c++
+template<typename T, typename JArray>
+concept is_native_array_output;
+```
+Defines the basic requirements for a type to be used as ouput from `JArray` which is set according to the template spezialization used for [basic_array](#basic_array).
+
+**Requirements are fulfilled if:**
+* `T` fulfills [is_native_output](#is_native_output) requirements
+* `T` is a container with `begin` and `end` methods and defines a `value_type` alias
+* `T` defines `T::value_type& emplace_back()`
+* `T::value_type` fulfills [is_mapped_output](#is_mapped_output) requirements against [basic_variant](#basic_variant)
