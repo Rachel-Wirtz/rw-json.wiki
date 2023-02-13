@@ -24,21 +24,18 @@ Defines which allocator to use. Defaults to `std::allocator<Char>`.
 # Aliases
 
 ## key_type
-`public`
 ```cpp
 using key_type = std::basic_string<Char, Traits, Allocator>;
 ```
 Defines the key type to be used.
 
 ## mapped_type
-`public`
 ```cpp
 using mapped_type = basic_variant<Char, Traits, Allocator>;
 ```
 Defines the type stored into the object.
 
 ## hasher
-`public`
 ```cpp
 using hasher = std::hash<key_type>;
 ```
@@ -51,42 +48,36 @@ using key_equal = std::equal_to<key_type>;
 Defines which comparison function to use for the keys.
 
 ## allocator_type
-`public`
 ```cpp
 using allocator_type = typename rebind_alloc_t<Allocator, std::pair<const key_type, mapped_type>>;
 ```
 Defines the allocator to use. Note that the classes `Allocator` gets rebound to match `std::pair<const key_type, mapped_type>`.
 
 ## aliased_type
-`public`
 ```cpp 
 using aliased_type = std::unordered_map<key_type, mapped_type, hasher, key_equal, allocator_type>;
 ```
 Represents the container used internally.
 
 ## size_type
-`public`
 ```cpp 
 using size_type = typename aliased_type::size_type;
 ```
 Adopts the size type from aliased_type, usually `std::size_t`.
 
 ## difference_type
-`public`
 ```cpp 
 using difference_type = typename aliased_type::difference_type;
 ```
 Adopts the difference type from aliased_type, usually `std::ptrdiff_t`.
 
 ## iterator
-`public`
 ```cpp 
 using iterator = typename aliased_type::iterator;
 ```
 Adopts iterator from aliased_type.
 
 ## const_iterator
-`public`
 ```cpp 
 using const_iterator = typename aliased_type::const_iterator;
 ```
@@ -95,7 +86,6 @@ Adopts const_iterator from aliased_type.
 # Methods
 
 ## operator<<
-`public`
 ```c++
 template<typename T>
 basic_object& operator<<(const T&);
@@ -111,7 +101,6 @@ Specifies the value to assign. Has to match [is_native_object_input](https://git
 The instance which was assigned to.
 
 ## operator>>
-`public` `const`
 ```c++
 template<typename T>
 const basic_object& operator>>(T&) const;
@@ -127,7 +116,6 @@ Specifies the value to assign to. Has to match [is_native_object_output](https:/
 The instance which was assigned from.
 
 ## operator[]
-`public` `const`
 ```c++
 const mapped_type& operator[](const key_type&) const;
 ```
@@ -143,7 +131,6 @@ Reference to the value at the given index.
 
 ***
 
-`public`
 ```c++
 mapped_type& operator[](const key_type&);
 ```
@@ -159,7 +146,6 @@ Reference to the value at the given key.
 
 ***
 
-`public`
 ```c++
 mapped_type& operator[](key_type&&);
 ```
@@ -174,7 +160,6 @@ Specifies the key of which value to access. If a value with given key does not e
 Reference to the value at the given key.
 
 ## begin
-`public` `const` `noexcept`
 ```c++
 const_iterator begin(void) const noexcept;
 ```
@@ -186,7 +171,6 @@ Iterator to the first element of the object.
 
 ***
 
-`public` `noexcept`
 ```c++
 iterator begin(void) noexcept;
 ```
@@ -197,7 +181,6 @@ Provides the begin iterator.
 Iterator to the first element of the object.
 
 ## cbegin
-`public` `const` `noexcept`
 ```c++
 const_iterator cbegin(void) const noexcept;
 ```
@@ -208,7 +191,6 @@ Provides the begin iterator.
 Iterator to the first element of the object.
 
 ## cend
-`public` `const` `noexcept`
 ```c++
 const_iterator cend(void) const noexcept;
 ```
@@ -219,7 +201,6 @@ Provides the end iterator.
 Iterator for the end of the object.
 
 ## contains
-`public` `const` `noexcept`
 ```c++
 bool contains(const key_type&) const noexcept;
 ```
@@ -234,7 +215,6 @@ The key to check for existence of an element.
 `true` if an element exists with the given key, `false` otherwise.
 
 ## end
-`public` `const` `noexcept`
 ```c++
 const_iterator end(void) const noexcept;
 ```
@@ -246,7 +226,6 @@ Iterator for the end of the object.
 
 ***
 
-`public` `noexcept`
 ```c++
 iterator end(void) noexcept;
 ```
@@ -257,7 +236,6 @@ Provides the end iterator.
 Iterator to the end of the object.
 
 ## get
-`public` `const` `noexcept`
 ```c++
 const aliased_type& get(void) const noexcept;
 ```
@@ -268,7 +246,7 @@ Enables access to the stored value.
 Reference to the value stored.
 
 ***
-`public` `noexcept`
+
 ```c++
 aliased_type& get(void) noexcept;
 ```
@@ -279,7 +257,6 @@ Enables access to the stored value.
 Reference to the value stored.
 
 ## size
-`public` `const` `noexcept`
 ```c++
 size_type size(void) const noexcept;
 ```
