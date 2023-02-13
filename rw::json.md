@@ -344,3 +344,13 @@ Defines the requirements for a type to be used as output from `JVariant` which i
 
 **Requirements are fulfilled if:**
 * `T` fullfills [is_user_output](#is_user_output) against any of the value types
+
+## is_variant_alternative
+```c++
+template<typename T, typename JVariant>
+concept is_variant_alternative;
+```
+Determines if `T` is a type storable by `JVariant` which is set according to the template specialization used for [basic_variant](#basic_variant).
+
+**Requirements are fulfilled if:**
+* `T` is one of [basic_array](#basic_array), [basic_boolean](#basic_boolean), [basic_null](#basic_null), [basic_number](#basic_number), [basic_object](#basic_object) or [basic_string](#basic_string)
