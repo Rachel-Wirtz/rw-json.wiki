@@ -1,12 +1,6 @@
 ```c++
 template<typename Char, typename Traits, typename Allocator>
 class basic_boolean;
-
-using boolean    = basic_boolean<char>;
-using wboolean   = basic_boolean<wchar_t>;
-using u8boolean  = basic_boolean<char8_t>;
-using u16boolean = basic_boolean<char16_t>;
-using u32boolean = basic_boolean<char32_t>;
 ```
 Defines the boolean value type.
 
