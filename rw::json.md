@@ -141,10 +141,10 @@ Defines the basic requirements for a type to be used for output from the json li
 * `T` is move constructible
 * `T` is move assignable
 
-## is_mapped_input
+## is_user_input
 ```c++
 template<typename In, typename Out>
-concept is_mapped_input;
+concept is_user_input;
 ```
 Determines if `Out` can take input from `In`.
 
@@ -154,7 +154,7 @@ Determines if `Out` can take input from `In`.
 
 **Example**
 
-Many requirements in the library express that a type has to fulfill [is_mapped_input](#is_mapped_input) against [basic_variant](#basic_variant). Variant in this context is meant literally. A user type doesn't have to use [basic_variant](#basic_variant). It just needs to provide one mapping for one of the library value types, because [basic_variant](#basic_variant) is mapped automatically in the same time. In the following example, we fullfill [is_mapped_input](#is_mapped_input) against [object](#basic_object), but automatically also against [variant](#basic_variant).
+Many requirements in the library express that a type has to fulfill [is_user_input](#is_user_input) against [basic_variant](#basic_variant). Variant in this context is meant literally. A user type doesn't have to use [basic_variant](#basic_variant). It just needs to provide one mapping for one of the library value types, because [basic_variant](#basic_variant) is mapped automatically in the same time. In the following example, we fullfill [is_user_input](#is_user_input) against [object](#basic_object), but automatically also against [variant](#basic_variant).
 ```c++
 struct MyType { 
     int x{};
@@ -165,10 +165,10 @@ struct MyType {
 };
 ```
 
-## is_mapped_output
+## is_user_output
 ```c++
 template<typename Out, typename In>
-concept is_mapped_output;
+concept is_user_output;
 ```
 Determines if `Out` can take output from `In`.
 
@@ -178,7 +178,7 @@ Determines if `Out` can take output from `In`.
 
 **Example**
 
-Many requirements in the library express that a type has to fulfill [is_mapped_output](#is_mapped_output) against [basic_variant](#basic_variant). Variant in this context is meant literally. A user type doesn't have to use [basic_variant](#basic_variant). It just needs to provide one mapping for one of the library value types, because [basic_variant](#basic_variant) is mapped automatically in the same time. In the following example, we fullfill [is_mapped_input](#is_mapped_input) against [object](#basic_object), but automatically also against [variant](#basic_variant).
+Many requirements in the library express that a type has to fulfill [is_user_output](#is_user_output) against [basic_variant](#basic_variant). Variant in this context is meant literally. A user type doesn't have to use [basic_variant](#basic_variant). It just needs to provide one mapping for one of the library value types, because [basic_variant](#basic_variant) is mapped automatically in the same time. In the following example, we fullfill [is_user_input](#is_user_input) against [object](#basic_object), but automatically also against [variant](#basic_variant).
 ```c++
 struct MyType { 
     int x{};
@@ -199,7 +199,7 @@ Defines the basic requirements for a type to be used as input to `JArray` which 
 **Requirements are fulfilled if:**
 * `T` fulfills [is_input](#is_input) requirements
 * `T` is a container with `begin` and `end` methods and defines a `value_type` alias
-* `T::value_type` fulfills [is_mapped_input](#is_mapped_input) requirements against [basic_variant](#basic_variant)
+* `T::value_type` fulfills [is_user_input](#is_user_input) requirements against [basic_variant](#basic_variant)
 
 ## is_default_array_output
 ```c++
@@ -212,7 +212,7 @@ Defines the basic requirements for a type to be used as output from `JArray` whi
 * `T` fulfills [is_output](#is_output) requirements
 * `T` is a container with `begin` and `end` methods and defines a `value_type` alias
 * `T` defines `T::value_type& emplace_back()`
-* `T::value_type` fulfills [is_mapped_output](#is_mapped_output) requirements against [basic_variant](#basic_variant)
+* `T::value_type` fulfills [is_user_output](#is_user_output) requirements against [basic_variant](#basic_variant)
 
 ## is_default_boolean_input
 ```c++
