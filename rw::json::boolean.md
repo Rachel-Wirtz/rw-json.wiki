@@ -10,65 +10,76 @@ using u32boolean = basic_boolean<char32_t>;
 ```
 Defines the boolean value type.
 
+# Aliases
+
+## aliased_type
+`public`
+```cpp 
+using aliased_type = bool;
+```
+Represents the stored value's type.
+
 # Members
 
 ## _Value
 `private`
 ```c++
-bool _Value;
+aliased_type _Value{};
 ```
-The stored value.
+Represents the stored value.
 
 # Methods
 
 ## operator<<
-`public` `noexcept`
+`public`
 ```c++
-boolean& operator<<(auto const&) noexcept;
+template<typename T>
+basic_boolean& operator<<(auto T&);
 ```
-Creates the mapping to take `bool` as input.
+Creates the input mapping for certain types to be recognized as boolean.
 
 **Parameters**
-1) `auto const&`\
-Specifies the value to assign. Has to match `bool` exactly.
+1) `const T&`\
+Specifies the value to assign. Has to match [is_native_boolean_input](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_boolean_input) requirements.
 
 **Returns**
-- `boolean&`\
+- `basic_boolean&`\
 The instance which was assigned to.
 
 ## operator>>
-`public` `const` `noexcept`
+`public` `const`
 ```c++
-const boolean& operator>>(auto&) const noexcept;
+template<typename T>
+const basic_boolean& operator>>(T&) const;
 ```
-Creates the mapping to provide `bool` as output.
+Creates the output mapping for certain types to be recognized as boolean.
 
 **Parameters**
-1) `auto&`\
-Specifies the value to assign to. Has to match `bool` exactly.
+1) `T&`\
+Specifies the value to assign to. Has to match [is_native_boolean_output](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_boolean_output) requirements.
 
 **Returns**
-- `const boolean&`\
+- `const basic_boolean&`\
 The instance which was assigned from.
 
-## value
+## get
 `public` `const` `noexcept`
 ```c++
-const bool& value(void) const noexcept;
+const aliased_type& get(void) const noexcept;
 ```
 Enables access to the stored value.
 
 **Returns**
-- `const bool&`\
+- `const aliased_type&`\
 Reference to the value stored.
 
 ***
 `public` `noexcept`
 ```c++
-bool& value(void) noexcept;
+aliased_type& get(void) noexcept;
 ```
 Enables access to the stored value.
 
 **Returns**
-- `bool&`\
+- `aliased_type&`\
 Reference to the value stored.
