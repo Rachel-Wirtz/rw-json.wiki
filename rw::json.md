@@ -354,3 +354,45 @@ Determines if `T` is a type storable by `JVariant` which is set according to the
 
 **Requirements are fulfilled if:**
 * `T` is one of [basic_array](#basic_array), [basic_boolean](#basic_boolean), [basic_null](#basic_null), [basic_number](#basic_number), [basic_object](#basic_object) or [basic_string](#basic_string)
+
+## is_writable
+```c++
+template<typename T, typename Char, typename Traits, typename Allocator>
+concept is_writable;
+```
+Determines if `T` can be used with [basic_writer](#basic_writer).
+
+**Requirements are fulfilled if:**
+* `basic_ostream<Char, Traits>& basic_writer<Char, Traits, Allocator>::operator()(basic_ostream<Char, Traits>&, const T&)` is defined
+
+## is_readable
+```c++
+template<typename T, typename Char, typename Traits, typename Allocator>
+concept is_readable;
+```
+Determines if `T` can be used with [basic_reader](#basic_reader).
+
+**Requirements are fulfilled if:**
+* `basic_istream<Char, Traits>& basic_reader<Char, Traits, Allocator>::operator()(basic_istream<Char, Traits>&, T&) const` is defined
+
+## is_serializable
+```c++
+template<typename T, typename Char, typename Traits, typename Allocator>
+concept is_serializable;
+```
+Determines if `T` can be used with [basic_serializer](#basic_serializer).
+
+**Requirements are fulfilled if:**
+* `T` fulfills [is_writable](#is_writable) **or** [is_user_input](#is_user_input) requirements
+* `T` is not a pointer or C-Style array type
+
+## is_deserializable
+```c++
+template<typename T, typename Char, typename Traits, typename Allocator>
+concept is_deserializable;
+```
+Determines if `T` can be used with [basic_deserializer](#basic_deserializer).
+
+**Requirements are fulfilled if:**
+* `T` fulfills [is_readable](#is_readable) **or** [is_user_output](#is_user_output) requirements
+* `T` is not a pointer or C-Style array type
