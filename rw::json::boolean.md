@@ -38,7 +38,7 @@ Creates the input mapping for certain types to be recognized as boolean.
 
 **Parameters**
 1) `const T&`\
-Specifies the value to assign. Has to match [is_native_boolean_input](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_boolean_input) requirements.
+Specifies the value to assign. Has to match [is_default_boolean_input](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_default_boolean_input) requirements.
 
 **Returns**
 - `basic_boolean&`\
@@ -53,7 +53,7 @@ Creates the output mapping for certain types to be recognized as boolean.
 
 **Parameters**
 1) `T&`\
-Specifies the value to assign to. Has to match [is_native_boolean_output](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_boolean_output) requirements.
+Specifies the value to assign to. Has to match [is_default_boolean_output](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_default_boolean_output) requirements.
 
 **Returns**
 - `const basic_boolean&`\
