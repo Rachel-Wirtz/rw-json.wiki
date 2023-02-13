@@ -274,3 +274,29 @@ Defines the basic requirements for a type to be used as output from `JNumber` wh
 **Requirements are fulfilled if:**
 * `T` is an arithmetic type
 * `T` is not `bool`
+## is_default_object_input
+```c++
+template<typename T, typename JObject>
+concept is_default_object_input;
+```
+Defines the basic requirements for a type to be used as input to `JObject` which is set according to the template specialization used for [basic_object](#basic_object).
+
+**Requirements are fulfilled if:**
+* `T` fulfills [is_input](#is_input) requirements
+* `T` is a container with `begin` and `end` methods and defines a `value_type`, `mapped_type` and `key_type` alias
+* `JObject::key_type` is constructible from `T::key_type`
+* `T::mapped_type` fulfills [is_user_input](#is_user_input) requirements against [basic_variant](#basic_variant)
+
+## is_default_object_output
+```c++
+template<typename T, typename JObject>
+concept is_default_object_output;
+```
+Defines the basic requirements for a type to be used as output from `JObject` which is set according to the template specialization used for [basic_object](#basic_object).
+
+**Requirements are fulfilled if:**
+* `T` fulfills [is_output](#is_output) requirements
+* `T` is a container with `begin` and `end` methods and defines a `value_type`, `mapped_type` and `key_type` alias
+* `T` defines `std::pair<T::iterator, bool> insert_or_assign(T::key_type&&, T::mapped_type&&)`
+* `T::key_type` is constructible from `JObject::key_type`
+* `T::mapped_type` fulfills [is_user_output](#is_user_output) requirements against [basic_variant](#basic_variant)
