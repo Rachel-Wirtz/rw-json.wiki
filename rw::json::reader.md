@@ -28,7 +28,7 @@ Defines which allocator to use. Defaults to `std::allocator<Char>`.
 template<typename ... DontCare>
 std::basic_istream<Char, DontCare...>& operator()(
     std::basic_istream<Char, DontCare...>&, 
-    const typename basic_null<Char, Traits, Allocator>::aliased_type&
+    typename basic_null<Char, Traits, Allocator>::aliased_type&
 ) const;
 ```
 Serializes a null value into json.
@@ -37,7 +37,7 @@ Serializes a null value into json.
 1) `std::basic_istream<Char, DontCare...>&`\
 The stream to use for writing.
 
-2) `const typename basic_null<Char, Traits, Allocator>::aliased_type&`\
+2) `typename basic_null<Char, Traits, Allocator>::aliased_type&`\
 The value to be serialized. Note that this is raw serialization and we expect the underlying type.
 
 **Returns**
@@ -50,7 +50,7 @@ Reference to the stream used for writing.
 template<typename ... DontCare>
 std::basic_istream<Char, DontCare...>& operator()(
     std::basic_istream<Char, DontCare...>&, 
-    const typename basic_string<Char, Traits, Allocator>::aliased_type&
+    typename basic_string<Char, Traits, Allocator>::aliased_type&
 ) const;
 ```
 Serializes a string value into json.
@@ -59,7 +59,7 @@ Serializes a string value into json.
 1) `std::basic_istream<Char, DontCare...>&`\
 The stream to use for writing.
 
-2) `const typename basic_string<Char, Traits, Allocator>::aliased_type&`\
+2) `typename basic_string<Char, Traits, Allocator>::aliased_type&`\
 The value to be serialized. Note that this is raw serialization and we expect the underlying type.
 
 **Returns**
@@ -72,7 +72,7 @@ Reference to the stream used for writing.
 template<typename ... DontCare>
 std::basic_istream<Char, DontCare...>& operator()(
     std::basic_istream<Char, DontCare...>&, 
-    const typename basic_number<Char, Traits, Allocator>::aliased_type&
+    typename basic_number<Char, Traits, Allocator>::aliased_type&
 ) const;
 ```
 Serializes a number value into json.
@@ -81,7 +81,7 @@ Serializes a number value into json.
 1) `std::basic_istream<Char, DontCare...>&`\
 The stream to use for writing.
 
-2) `const typename basic_number<Char, Traits, Allocator>::aliased_type&`\
+2) `typename basic_number<Char, Traits, Allocator>::aliased_type&`\
 The value to be serialized. Note that this is raw serialization and we expect the underlying type.
 
 **Returns**
@@ -94,7 +94,7 @@ Reference to the stream used for writing.
 template<typename ... DontCare>
 std::basic_istream<Char, DontCare...>& operator()(
     std::basic_istream<Char, DontCare...>&, 
-    const typename basic_array<Char, Traits, Allocator>::aliased_type&
+    typename basic_array<Char, Traits, Allocator>::aliased_type&
 ) const;
 ```
 Serializes an array value into json.
@@ -103,7 +103,7 @@ Serializes an array value into json.
 1) `std::basic_istream<Char, DontCare...>&`\
 The stream to use for writing.
 
-2) `const typename basic_array<Char, Traits, Allocator>::aliased_type&`\
+2) `typename basic_array<Char, Traits, Allocator>::aliased_type&`\
 The value to be serialized. Note that this is raw serialization and we expect the underlying type.
 
 **Returns**
@@ -116,7 +116,7 @@ Reference to the stream used for writing.
 template<typename ... DontCare>
 std::basic_istream<Char, DontCare...>& operator()(
     std::basic_istream<Char, DontCare...>&, 
-    const typename basic_object<Char, Traits, Allocator>::aliased_type&
+    typename basic_object<Char, Traits, Allocator>::aliased_type&
 ) const;
 ```
 Serializes an object value into json.
@@ -125,7 +125,7 @@ Serializes an object value into json.
 1) `std::basic_istream<Char, DontCare...>&`\
 The stream to use for writing.
 
-2) `const typename basic_object<Char, Traits, Allocator>::aliased_type&`\
+2) `typename basic_object<Char, Traits, Allocator>::aliased_type&`\
 The value to be serialized. Note that this is raw serialization and we expect the underlying type.
 
 **Returns**
@@ -138,7 +138,7 @@ Reference to the stream used for writing.
 template<typename ... DontCare>
 std::basic_istream<Char, DontCare...>& operator()(
     std::basic_istream<Char, DontCare...>&, 
-    const typename basic_boolean<Char, Traits, Allocator>::aliased_type&
+    typename basic_boolean<Char, Traits, Allocator>::aliased_type&
 ) const;
 ```
 Serializes a boolean value into json.
@@ -147,7 +147,7 @@ Serializes a boolean value into json.
 1) `std::basic_istream<Char, DontCare...>&`\
 The stream to use for writing.
 
-2) `const typename basic_boolean<Char, Traits, Allocator>::aliased_type&`\
+2) `typename basic_boolean<Char, Traits, Allocator>::aliased_type&`\
 The value to be serialized. Note that this is raw serialization and we expect the underlying type.
 
 **Returns**
@@ -160,7 +160,7 @@ Reference to the stream used for writing.
 template<typename ... DontCare>
 std::basic_istream<Char, DontCare...>& operator()(
     std::basic_istream<Char, DontCare...>&, 
-    const typename basic_variant<Char, Traits, Allocator>::aliased_type&
+    typename basic_variant<Char, Traits, Allocator>::aliased_type&
 ) const;
 ```
 Serializes a variant value into json.
@@ -169,7 +169,7 @@ Serializes a variant value into json.
 1) `std::basic_istream<Char, DontCare...>&`\
 The stream to use for writing.
 
-2) `const typename basic_variant<Char, Traits, Allocator>::aliased_type&`\
+2) `typename basic_variant<Char, Traits, Allocator>::aliased_type&`\
 The value to be serialized. Note that this is raw serialization and we expect the underlying type.
 
 **Returns**
