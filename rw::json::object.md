@@ -1,12 +1,10 @@
 ```c++
-template<typename Char, typename Traits, typename Allocator>
+template<
+    typename Char, 
+    typename Traits = std::char_traits<Char>, 
+    typename Allocator = std::allocator<Char>
+>
 class basic_object;
-
-using object    = basic_object<char>;
-using wobject   = basic_object<wchar_t>;
-using u8object  = basic_object<char8_t>;
-using u16object = basic_object<char16_t>;
-using u32object = basic_object<char32_t>;
 ```
 Defines the object value type.
 
