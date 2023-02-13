@@ -47,7 +47,7 @@ Defines which comparison function to use for the keys.
 
 ## allocator_type
 ```cpp
-using allocator_type = typename rebind_alloc_t<Allocator, std::pair<const key_type, mapped_type>>;
+using allocator_type = typename detail::rebind_alloc_t<Allocator, std::pair<const key_type, mapped_type>>;
 ```
 Defines the allocator to use. Note that the classes `Allocator` gets rebound to match `std::pair<const key_type, mapped_type>`.
 
