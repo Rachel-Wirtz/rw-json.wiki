@@ -115,6 +115,18 @@ using u32writer = basic_writer<char32_t>;
 ```
 Defines the json writing grammar for all value types.
 
+# Traits
+
+## rebind_alloc
+```cpp
+template<typename Allocator, typename T>
+struct rebind_alloc { using type = ...; };
+
+template<typename Allocator, typename T>
+using rebind_alloc_t = typename rebind_alloc<Allocator, T>::type;
+```
+Used to rebind allocators.
+
 # Concepts
 
 ## is_input
