@@ -5,113 +5,113 @@ Contains the entire library.
 
 # Types
 
-## [basic_array](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::array)
+## [array](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::array)
 ```cpp
-using array    = basic_array<char>;
-using warray   = basic_array<wchar_t>;
-using u8array  = basic_array<char8_t>;
-using u16array = basic_array<char16_t>;
-using u32array = basic_array<char32_t>;
+using array    = array<char>;
+using warray   = array<wchar_t>;
+using u8array  = array<char8_t>;
+using u16array = array<char16_t>;
+using u32array = array<char32_t>;
 ```
 Defines the json array value type.
 
-## [basic_boolean](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::boolean)
+## [boolean](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::boolean)
 ```c++
-using boolean    = basic_boolean<char>;
-using wboolean   = basic_boolean<wchar_t>;
-using u8boolean  = basic_boolean<char8_t>;
-using u16boolean = basic_boolean<char16_t>;
-using u32boolean = basic_boolean<char32_t>;
+using boolean    = boolean<char>;
+using wboolean   = boolean<wchar_t>;
+using u8boolean  = boolean<char8_t>;
+using u16boolean = boolean<char16_t>;
+using u32boolean = boolean<char32_t>;
 ```
 Defines the json boolean value type.
 
-## [basic_deserializer](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::deserializer)
+## [deserializer](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::deserializer)
 ```c++
-using deserializer    = basic_deserializer<char>;
-using wdeserializer   = basic_deserializer<wchar_t>;
-using u8deserializer  = basic_deserializer<char8_t>;
-using u16deserializer = basic_deserializer<char16_t>;
-using u32deserializer = basic_deserializer<char32_t>;
+using deserializer    = deserializer<char>;
+using wdeserializer   = deserializer<wchar_t>;
+using u8deserializer  = deserializer<char8_t>;
+using u16deserializer = deserializer<char16_t>;
+using u32deserializer = deserializer<char32_t>;
 ```
 Deserializes values from json.
 
-## [basic_null](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::null)
+## [null](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::null)
 ```c++
-using null    = basic_null<char>;
-using wnull   = basic_null<wchar_t>;
-using u8null  = basic_null<char8_t>;
-using u16null = basic_null<char16_t>;
-using u32null = basic_null<char32_t>;
+using null    = null<char>;
+using wnull   = null<wchar_t>;
+using u8null  = null<char8_t>;
+using u16null = null<char16_t>;
+using u32null = null<char32_t>;
 ```
 Defines the json null value type.
 
-## [basic_number](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::number)
+## [number](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::number)
 ```c++
-using number    = basic_number<char>;
-using wnumber   = basic_number<wchar_t>;
-using u8number  = basic_number<char8_t>;
-using u16number = basic_number<char16_t>;
-using u32number = basic_number<char32_t>;
+using number    = number<char>;
+using wnumber   = number<wchar_t>;
+using u8number  = number<char8_t>;
+using u16number = number<char16_t>;
+using u32number = number<char32_t>;
 ```
 Defines the json number value type.
 
-## [basic_object](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::object)
+## [object](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::object)
 ```c++
-using object    = basic_object<char>;
-using wobject   = basic_object<wchar_t>;
-using u8object  = basic_object<char8_t>;
-using u16object = basic_object<char16_t>;
-using u32object = basic_object<char32_t>;
+using object    = object<char>;
+using wobject   = object<wchar_t>;
+using u8object  = object<char8_t>;
+using u16object = object<char16_t>;
+using u32object = object<char32_t>;
 ```
 Defines the json object value type.
 
-## [basic_reader](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::reader)
+## [reader](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::reader)
 ```c++
-using reader    = basic_reader<char>;
-using wreader   = basic_reader<wchar_t>;
-using u8reader  = basic_reader<char8_t>;
-using u16reader = basic_reader<char16_t>;
-using u32reader = basic_reader<char32_t>;
+using reader    = reader<char>;
+using wreader   = reader<wchar_t>;
+using u8reader  = reader<char8_t>;
+using u16reader = reader<char16_t>;
+using u32reader = reader<char32_t>;
 ```
 Defines the json reading grammar for all value types.
 
-## [basic_serializer](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::serializer)
+## [serializer](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::serializer)
 ```c++
-using serializer    = basic_serializer<char>;
-using wserializer   = basic_serializer<wchar_t>;
-using u8serializer  = basic_serializer<char8_t>;
-using u16serializer = basic_serializer<char16_t>;
-using u32serializer = basic_serializer<char32_t>;
+using serializer    = serializer<char>;
+using wserializer   = serializer<wchar_t>;
+using u8serializer  = serializer<char8_t>;
+using u16serializer = serializer<char16_t>;
+using u32serializer = serializer<char32_t>;
 ```
 Serializes values into json.
 
-## [basic_string](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::string)
+## [string](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::string)
 ```c++
-using string    = basic_string<char>;
-using wstring   = basic_string<wchar_t>;
-using u8string  = basic_string<char8_t>;
-using u16string = basic_string<char16_t>;
-using u32string = basic_string<char32_t>;
+using string    = string<char>;
+using wstring   = string<wchar_t>;
+using u8string  = string<char8_t>;
+using u16string = string<char16_t>;
+using u32string = string<char32_t>;
 ```
 Defines the json string value type.
 
-## [basic_variant](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::variant)
+## [variant](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::variant)
 ```c++
-using variant    = basic_variant<char>;
-using wvariant   = basic_variant<wchar_t>;
-using u8variant  = basic_variant<char8_t>;
-using u16variant = basic_variant<char16_t>;
-using u32variant = basic_variant<char32_t>;
+using variant    = variant<char>;
+using wvariant   = variant<wchar_t>;
+using u8variant  = variant<char8_t>;
+using u16variant = variant<char16_t>;
+using u32variant = variant<char32_t>;
 ```
 Defines a combined type for all json value types.
 
-## [basic_writer](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::writer)
+## [writer](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::writer)
 ```c++
-using writer    = basic_writer<char>;
-using wwriter   = basic_writer<wchar_t>;
-using u8writer  = basic_writer<char8_t>;
-using u16writer = basic_writer<char16_t>;
-using u32writer = basic_writer<char32_t>;
+using writer    = writer<char>;
+using wwriter   = writer<wchar_t>;
+using u8writer  = writer<char8_t>;
+using u16writer = writer<char16_t>;
+using u32writer = writer<char32_t>;
 ```
 Defines the json writing grammar for all value types.
 
@@ -126,7 +126,7 @@ template<
     typename Allocator = std::allocator<Char>
 >
 inline std::optional<std::exception> serialize(
-    std::basic_ostream<Char, Traits>&, 
+    std::ostream<Char, Traits>&, 
     const T&, 
     bool = false, 
     int = 0
@@ -135,7 +135,7 @@ inline std::optional<std::exception> serialize(
 Offers simple serialization of a type into a stream.
 
 **Parameters**
-1) `std::basic_ostream<Char, Traits>&`\
+1) `std::ostream<Char, Traits>&`\
 Reference to the stream to use for writing.
 
 2) `const T&`\
@@ -160,7 +160,7 @@ template<
     typename Allocator = std::allocator<Char>
 >
 inline std::optional<std::exception> serialize(
-    std::basic_string<Char, Traits, Allocator>&, 
+    std::string<Char, Traits, Allocator>&, 
     const T&, 
     bool = false, 
     int = 0
@@ -169,7 +169,7 @@ inline std::optional<std::exception> serialize(
 Offers simple serialization of a type into a string.
 
 **Parameters**
-1) `std::basic_string<Char, Traits, Allocator>&`\
+1) `std::string<Char, Traits, Allocator>&`\
 Reference to the string to use for writing.
 
 2) `const T&`\
@@ -194,14 +194,14 @@ template<
     typename Allocator = std::allocator<Char>
 >
 inline std::optional<std::exception> deserialize(
-    std::basic_istream<Char, Traits>&, 
+    std::istream<Char, Traits>&, 
     T&
 ) noexcept;
 ```
 Offers simple deserialization of a type from a stream.
 
 **Parameters**
-1) `std::basic_istream<Char, Traits>&`\
+1) `std::istream<Char, Traits>&`\
 Reference to the stream to use for reading.
 
 2) `T&`\
@@ -221,14 +221,14 @@ template<
     typename Allocator = std::allocator<Char>
 >
 inline std::optional<std::exception> deserialize(
-    const std::basic_string<Char, Traits, Allocator>&, 
+    const std::string<Char, Traits, Allocator>&, 
     T&
 ) noexcept;
 ```
 Offers simple deserialization of a type from a string.
 
 **Parameters**
-1) `const std::basic_string<Char, Traits, Allocator>&`\
+1) `const std::string<Char, Traits, Allocator>&`\
 Reference to the string to use for reading.
 
 2) `T&`\
@@ -289,7 +289,7 @@ Determines if `Out` can take input from `In`.
 
 **Example**
 
-Many requirements in the library express that a type has to fulfill [is_user_input](#is_user_input) against [basic_variant](#basic_variant). Variant in this context is meant literally. A user type doesn't have to use [basic_variant](#basic_variant). It just needs to provide one mapping for one of the library value types, because [basic_variant](#basic_variant) is mapped automatically in the same time. In the following example, we fullfill [is_user_input](#is_user_input) against [object](#basic_object), but automatically also against [variant](#basic_variant).
+Many requirements in the library express that a type has to fulfill [is_user_input](#is_user_input) against [variant](#variant). Variant in this context is meant literally. A user type doesn't have to use [variant](#variant). It just needs to provide one mapping for one of the library value types, because [variant](#variant) is mapped automatically in the same time. In the following example, we fullfill [is_user_input](#is_user_input) against [object](#object), but automatically also against [variant](#variant).
 ```c++
 struct MyType { 
     int x{};
@@ -313,7 +313,7 @@ Determines if `Out` can take output from `In`.
 
 **Example**
 
-Many requirements in the library express that a type has to fulfill [is_user_output](#is_user_output) against [basic_variant](#basic_variant). Variant in this context is meant literally. A user type doesn't have to use [basic_variant](#basic_variant). It just needs to provide one mapping for one of the library value types, because [basic_variant](#basic_variant) is mapped automatically in the same time. In the following example, we fullfill [is_user_output](#is_user_output) against [object](#basic_object), but automatically also against [variant](#basic_variant).
+Many requirements in the library express that a type has to fulfill [is_user_output](#is_user_output) against [variant](#variant). Variant in this context is meant literally. A user type doesn't have to use [variant](#variant). It just needs to provide one mapping for one of the library value types, because [variant](#variant) is mapped automatically in the same time. In the following example, we fullfill [is_user_output](#is_user_output) against [object](#object), but automatically also against [variant](#variant).
 ```c++
 struct MyType { 
     int x{};
@@ -329,32 +329,32 @@ struct MyType {
 template<typename T, typename JArray>
 concept is_default_array_input;
 ```
-Defines the requirements for a type to be used as input to `JArray` which is set according to the template specialization used for [basic_array](#basic_array).
+Defines the requirements for a type to be used as input to `JArray` which is set according to the template specialization used for [array](#array).
 
 **Requirements are fulfilled if:**
 * `T` fulfills [is_input](#is_input) requirements
 * `T` is a container with `begin` and `end` methods and defines a `value_type` alias
-* `T::value_type` fulfills [is_user_input](#is_user_input) requirements against [basic_variant](#basic_variant)
+* `T::value_type` fulfills [is_user_input](#is_user_input) requirements against [variant](#variant)
 
 ## is_default_array_output
 ```c++
 template<typename T, typename JArray>
 concept is_default_array_output;
 ```
-Defines the requirements for a type to be used as output from `JArray` which is set according to the template specialization used for [basic_array](#basic_array).
+Defines the requirements for a type to be used as output from `JArray` which is set according to the template specialization used for [array](#array).
 
 **Requirements are fulfilled if:**
 * `T` fulfills [is_output](#is_output) requirements
 * `T` is a container with `begin` and `end` methods and defines a `value_type` alias
 * `T` defines `T::value_type& emplace_back()`
-* `T::value_type` fulfills [is_user_output](#is_user_output) requirements against [basic_variant](#basic_variant)
+* `T::value_type` fulfills [is_user_output](#is_user_output) requirements against [variant](#variant)
 
 ## is_default_boolean_input
 ```c++
 template<typename T, typename JBoolean>
 concept is_default_boolean_input;
 ```
-Defines the requirements for a type to be used as input to `JBoolean` which is set according to the template specialization used for [basic_boolean](#basic_boolean).
+Defines the requirements for a type to be used as input to `JBoolean` which is set according to the template specialization used for [boolean](#boolean).
 
 **Requirements are fulfilled if:**
 * `T` is the same as `JBoolean::aliased_type`
@@ -364,7 +364,7 @@ Defines the requirements for a type to be used as input to `JBoolean` which is s
 template<typename T, typename JBoolean>
 concept is_default_boolean_output;
 ```
-Defines the requirements for a type to be used as output from `JBoolean` which is set according to the template specialization used for [basic_boolean](#basic_boolean).
+Defines the requirements for a type to be used as output from `JBoolean` which is set according to the template specialization used for [boolean](#boolean).
 
 **Requirements are fulfilled if:**
 * `T` is the same as `JBoolean::aliased_type`
@@ -374,7 +374,7 @@ Defines the requirements for a type to be used as output from `JBoolean` which i
 template<typename T, typename JNull>
 concept is_default_null_input;
 ```
-Defines the requirements for a type to be used as input to `JNull` which is set according to the template specialization used for [basic_null](#basic_null).
+Defines the requirements for a type to be used as input to `JNull` which is set according to the template specialization used for [null](#null).
 
 **Requirements are fulfilled if:**
 * `T` is the same as `JNull::aliased_type`
@@ -384,7 +384,7 @@ Defines the requirements for a type to be used as input to `JNull` which is set 
 template<typename T, typename JNull>
 concept is_default_null_output;
 ```
-Defines the requirements for a type to be used as output from `JNull` which is set according to the template specialization used for [basic_null](#basic_null).
+Defines the requirements for a type to be used as output from `JNull` which is set according to the template specialization used for [null](#null).
 
 **Requirements are fulfilled if:**
 * `T` is the same as `JNull::aliased_type`
@@ -393,7 +393,7 @@ Defines the requirements for a type to be used as output from `JNull` which is s
 template<typename T, typename JNumber>
 concept is_default_number_input;
 ```
-Defines the requirements for a type to be used as input to `JNumber` which is set according to the template specialization used for [basic_number](#basic_number).
+Defines the requirements for a type to be used as input to `JNumber` which is set according to the template specialization used for [number](#number).
 
 **Requirements are fulfilled if:**
 * `T` is an arithmetic type
@@ -404,7 +404,7 @@ Defines the requirements for a type to be used as input to `JNumber` which is se
 template<typename T, typename JNumber>
 concept is_default_number_output;
 ```
-Defines the requirements for a type to be used as output from `JNumber` which is set according to the template specialization used for [basic_number](#basic_number).
+Defines the requirements for a type to be used as output from `JNumber` which is set according to the template specialization used for [number](#number).
 
 **Requirements are fulfilled if:**
 * `T` is an arithmetic type
@@ -415,34 +415,34 @@ Defines the requirements for a type to be used as output from `JNumber` which is
 template<typename T, typename JObject>
 concept is_default_object_input;
 ```
-Defines the requirements for a type to be used as input to `JObject` which is set according to the template specialization used for [basic_object](#basic_object).
+Defines the requirements for a type to be used as input to `JObject` which is set according to the template specialization used for [object](#object).
 
 **Requirements are fulfilled if:**
 * `T` fulfills [is_input](#is_input) requirements
 * `T` is a container with `begin` and `end` methods and defines a `value_type`, `mapped_type` and `key_type` alias
 * `JObject::key_type` is constructible from `T::key_type`
-* `T::mapped_type` fulfills [is_user_input](#is_user_input) requirements against [basic_variant](#basic_variant)
+* `T::mapped_type` fulfills [is_user_input](#is_user_input) requirements against [variant](#variant)
 
 ## is_default_object_output
 ```c++
 template<typename T, typename JObject>
 concept is_default_object_output;
 ```
-Defines the requirements for a type to be used as output from `JObject` which is set according to the template specialization used for [basic_object](#basic_object).
+Defines the requirements for a type to be used as output from `JObject` which is set according to the template specialization used for [object](#object).
 
 **Requirements are fulfilled if:**
 * `T` fulfills [is_output](#is_output) requirements
 * `T` is a container with `begin` and `end` methods and defines a `value_type`, `mapped_type` and `key_type` alias
 * `T` defines `std::pair<T::iterator, bool> insert_or_assign(T::key_type&&, T::mapped_type&&)`
 * `T::key_type` is constructible from `JObject::key_type`
-* `T::mapped_type` fulfills [is_user_output](#is_user_output) requirements against [basic_variant](#basic_variant)
+* `T::mapped_type` fulfills [is_user_output](#is_user_output) requirements against [variant](#variant)
 
 ## is_default_string_input
 ```c++
 template<typename T, typename JString>
 concept is_default_string_input;
 ```
-Defines the requirements for a type to be used as input to `JString` which is set according to the template specialization used for [basic_string](#basic_string).
+Defines the requirements for a type to be used as input to `JString` which is set according to the template specialization used for [string](#string).
 
 **Requirements are fulfilled if:**
 * `T` fulfills [is_input](#is_input) requirements
@@ -454,7 +454,7 @@ Defines the requirements for a type to be used as input to `JString` which is se
 template<typename T, typename JString>
 concept is_default_string_output;
 ```
-Defines the requirements for a type to be used as output from `JString` which is set according to the template specialization used for [basic_string](#basic_string).
+Defines the requirements for a type to be used as output from `JString` which is set according to the template specialization used for [string](#string).
 
 **Requirements are fulfilled if:**
 * `T` fulfills [is_output](#is_output) requirements
@@ -465,7 +465,7 @@ Defines the requirements for a type to be used as output from `JString` which is
 template<typename T, typename JVariant>
 concept is_default_variant_input;
 ```
-Defines the requirements for a type to be used as input to `JVariant` which is set according to the template specialization used for [basic_variant](#basic_variant).
+Defines the requirements for a type to be used as input to `JVariant` which is set according to the template specialization used for [variant](#variant).
 
 **Requirements are fulfilled if:**
 * `T` fullfills [is_user_input](#is_user_input) against any of the value types
@@ -475,7 +475,7 @@ Defines the requirements for a type to be used as input to `JVariant` which is s
 template<typename T, typename JVariant>
 concept is_default_variant_output;
 ```
-Defines the requirements for a type to be used as output from `JVariant` which is set according to the template specialization used for [basic_variant](#basic_variant).
+Defines the requirements for a type to be used as output from `JVariant` which is set according to the template specialization used for [variant](#variant).
 
 **Requirements are fulfilled if:**
 * `T` fullfills [is_user_output](#is_user_output) against any of the value types
@@ -485,37 +485,37 @@ Defines the requirements for a type to be used as output from `JVariant` which i
 template<typename T, typename JVariant>
 concept is_variant_alternative;
 ```
-Determines if `T` is a type storable by `JVariant` which is set according to the template specialization used for [basic_variant](#basic_variant).
+Determines if `T` is a type storable by `JVariant` which is set according to the template specialization used for [variant](#variant).
 
 **Requirements are fulfilled if:**
-* `T` is one of [basic_array](#basic_array), [basic_boolean](#basic_boolean), [basic_null](#basic_null), [basic_number](#basic_number), [basic_object](#basic_object) or [basic_string](#basic_string)
+* `T` is one of [array](#array), [boolean](#boolean), [null](#null), [number](#number), [object](#object) or [string](#string)
 
 ## is_writable
 ```c++
 template<typename T, typename Char, typename Traits, typename Allocator>
 concept is_writable;
 ```
-Determines if `T` can be used with [basic_writer](#basic_writer).
+Determines if `T` can be used with [writer](#writer).
 
 **Requirements are fulfilled if:**
-* `basic_ostream<Char, Traits>& basic_writer<Char, Traits, Allocator>::operator()(basic_ostream<Char, Traits>&, const T&)` is defined
+* `ostream<Char, Traits>& writer<Char, Traits, Allocator>::operator()(ostream<Char, Traits>&, const T&)` is defined
 
 ## is_readable
 ```c++
 template<typename T, typename Char, typename Traits, typename Allocator>
 concept is_readable;
 ```
-Determines if `T` can be used with [basic_reader](#basic_reader).
+Determines if `T` can be used with [reader](#reader).
 
 **Requirements are fulfilled if:**
-* `basic_istream<Char, Traits>& basic_reader<Char, Traits, Allocator>::operator()(basic_istream<Char, Traits>&, T&) const` is defined
+* `istream<Char, Traits>& reader<Char, Traits, Allocator>::operator()(istream<Char, Traits>&, T&) const` is defined
 
 ## is_serializable
 ```c++
 template<typename T, typename Char, typename Traits, typename Allocator>
 concept is_serializable;
 ```
-Determines if `T` can be used with [basic_serializer](#basic_serializer).
+Determines if `T` can be used with [serializer](#serializer).
 
 **Requirements are fulfilled if:**
 * `T` fulfills [is_writable](#is_writable) **or** [is_user_input](#is_user_input) requirements
@@ -526,7 +526,7 @@ Determines if `T` can be used with [basic_serializer](#basic_serializer).
 template<typename T, typename Char, typename Traits, typename Allocator>
 concept is_deserializable;
 ```
-Determines if `T` can be used with [basic_deserializer](#basic_deserializer).
+Determines if `T` can be used with [deserializer](#deserializer).
 
 **Requirements are fulfilled if:**
 * `T` fulfills [is_readable](#is_readable) **or** [is_user_output](#is_user_output) requirements
