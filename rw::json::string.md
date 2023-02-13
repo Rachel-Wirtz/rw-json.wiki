@@ -30,15 +30,6 @@ using aliased_type = std::basic_string<Char, Traits, Allocator>;
 ```
 Represents the stored value's type.
 
-# Members
-
-## _Value
-`private`
-```c++
-aliased_type _Value{};
-```
-Represents the stored value.
-
 # Methods
 
 ## operator<<
