@@ -24,7 +24,6 @@ Defines which allocator to use. Defaults to `std::allocator<Char>`.
 # Aliases
 
 ## aliased_type
-`public`
 ```cpp 
 using aliased_type = std::nullptr_t;
 ```
@@ -33,7 +32,6 @@ Represents the stored value's type.
 # Methods
 
 ## operator<<
-`public`
 ```c++
 template<typename T>
 basic_null& operator<<(const T&);
@@ -49,7 +47,6 @@ Specifies the value to assign. Has to match [is_native_null_input](https://githu
 The instance which was assigned to.
 
 ## operator>>
-`public` `const`
 ```c++
 template<typename T>
 const basic_null& operator>>(T&) const;
@@ -65,7 +62,6 @@ Specifies the value to assign to. Has to match [is_native_null_output](https://g
 The instance which was assigned from.
 
 ## get
-`public` `const` `noexcept`
 ```c++
 const aliased_type& get(void) const noexcept;
 ```
@@ -76,7 +72,7 @@ Enables access to the stored value.
 Reference to the value stored.
 
 ***
-`public` `noexcept`
+
 ```c++
 aliased_type& get(void) noexcept;
 ```
