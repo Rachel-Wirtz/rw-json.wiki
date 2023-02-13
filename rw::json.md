@@ -274,6 +274,7 @@ Defines the requirements for a type to be used as output from `JNumber` which is
 **Requirements are fulfilled if:**
 * `T` is an arithmetic type
 * `T` is not `bool`
+
 ## is_default_object_input
 ```c++
 template<typename T, typename JObject>
@@ -300,3 +301,46 @@ Defines the requirements for a type to be used as output from `JObject` which is
 * `T` defines `std::pair<T::iterator, bool> insert_or_assign(T::key_type&&, T::mapped_type&&)`
 * `T::key_type` is constructible from `JObject::key_type`
 * `T::mapped_type` fulfills [is_user_output](#is_user_output) requirements against [basic_variant](#basic_variant)
+
+## is_default_string_input
+```c++
+template<typename T, typename JString>
+concept is_default_string_input;
+```
+Defines the requirements for a type to be used as input to `JString` which is set according to the template specialization used for [basic_string](#basic_string).
+
+**Requirements are fulfilled if:**
+* `T` fulfills [is_input](#is_input) requirements
+* `JString::aliased_type` is constructible from `T`
+* `T` is not `std::nullptr_t`
+
+## is_default_string_output
+```c++
+template<typename T, typename JString>
+concept is_default_string_output;
+```
+Defines the requirements for a type to be used as output from `JString` which is set according to the template specialization used for [basic_string](#basic_string).
+
+**Requirements are fulfilled if:**
+* `T` fulfills [is_output](#is_output) requirements
+* `T` is constructible from `JString::aliased_type`
+
+## is_default_variant_input
+```c++
+template<typename T, typename JVariant>
+concept is_default_variant_input;
+```
+Defines the requirements for a type to be used as input to `JVariant` which is set according to the template specialization used for [basic_variant](#basic_variant).
+
+**Requirements are fulfilled if:**
+* `T` fullfills [is_user_input](#is_user_input) against any of the value types
+
+## is_default_variant_output
+```c++
+template<typename T, typename JVariant>
+concept is_default_variant_output;
+```
+Defines the requirements for a type to be used as output from `JVariant` which is set according to the template specialization used for [basic_variant](#basic_variant).
+
+**Requirements are fulfilled if:**
+* `T` fullfills [is_user_output](#is_user_output) against any of the value types
