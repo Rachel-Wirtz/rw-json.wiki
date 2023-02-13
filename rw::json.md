@@ -1,6 +1,5 @@
 ```c++
-template<typename Char, typename Traits = ..., typename Allocator = ...>
-struct basic_json;
+namespace json;
 ```
 Contains the entire library, all its functions and objects.
 
