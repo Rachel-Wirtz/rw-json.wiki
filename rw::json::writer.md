@@ -1,12 +1,10 @@
 ```c++
-template<typename Char, typename Traits, typename Allocator>
+template<
+    typename Char, 
+    typename Traits = std::char_traits<Char>, 
+    typename Allocator = std::allocator<Char>
+>
 class basic_writer;
-
-using writer    = basic_writer<char>;
-using wwriter   = basic_writer<wchar_t>;
-using u8writer  = basic_writer<char8_t>;
-using u16writer = basic_writer<char16_t>;
-using u32writer = basic_writer<char32_t>;
 ```
 Defines the grammar for when data is serialized into json.
 
