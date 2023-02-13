@@ -1,12 +1,10 @@
 ```c++
-template<typename Char, typename Traits, typename Allocator>
+template<
+    typename Char, 
+    typename Traits = std::char_traits<Char>, 
+    typename Allocator = std::allocator<Char>
+>
 class basic_string;
-
-using string    = basic_string<char>;
-using wstring   = basic_string<wchar_t>;
-using u8string  = basic_string<char8_t>;
-using u16string = basic_string<char16_t>;
-using u32string = basic_string<char32_t>;
 ```
 Defines the string value type.
 
