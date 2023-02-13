@@ -22,43 +22,86 @@ using u32array = basic_array<char32_t>;
 `class`\
 Defines the json boolean value type.
 
+### Aliases
+```c++
+using boolean    = basic_boolean<char>;
+using wboolean   = basic_boolean<wchar_t>;
+using u8boolean  = basic_boolean<char8_t>;
+using u16boolean = basic_boolean<char16_t>;
+using u32boolean = basic_boolean<char32_t>;
+```
+
 ## [basic_deserializer](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::deserializer)
 `class`\
 Deserializes values from json.
+
+### Aliases
+```c++
+```
 
 ## [basic_null](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::null)
 `class`\
 Defines the json null value type.
 
+### Aliases
+```c++
+```
+
 ## [basic_number](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::number)
 `class`\
 Defines the json number value type.
+
+### Aliases
+```c++
+```
 
 ## [basic_object](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::object)
 `class`\
 Defines the json object value type.
 
+### Aliases
+```c++
+```
+
 ## [basic_reader](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::reader)
 `class`\
 Defines the json reading grammar for all value types.
+
+### Aliases
+```c++
+```
 
 ## [basic_serializer](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::string)
 `class`\
 Serializes values into json.
 
+### Aliases
+```c++
+```
+
 ## [basic_string](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::string)
 `class`\
 Defines the json string value type.
+
+### Aliases
+```c++
+```
 
 ## [basic_variant](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::variant)
 `class`\
 Defines a combined type for all json value types.
 
+### Aliases
+```c++
+```
+
 ## [basic_writer](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::writer)
 `class`\
 Defines the json writing grammar for all value types.
 
-# Aliases
+### Aliases
+```c++
+```
 
 # Concepts
 
