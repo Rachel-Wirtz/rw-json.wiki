@@ -29,7 +29,7 @@ Defines the type stored into the array.
 
 ## allocator_type
 ```cpp
-using allocator_type = typename rebind_alloc_t<Allocator, value_type>;
+using allocator_type = typename detail::rebind_alloc_t<Allocator, value_type>;
 ```
 Defines the allocator to use. Note that the classes `Allocator` gets rebound to match `value_type`.
 
