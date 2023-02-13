@@ -9,6 +9,15 @@ Contains the entire library, all its functions and objects.
 `class`\
 Defines the json array value type.
 
+### Aliases
+```cpp
+using array    = basic_array<char>;
+using warray   = basic_array<wchar_t>;
+using u8array  = basic_array<char8_t>;
+using u16array = basic_array<char16_t>;
+using u32array = basic_array<char32_t>;
+```
+
 ## [basic_boolean](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::boolean)
 `class`\
 Defines the json boolean value type.
