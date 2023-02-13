@@ -24,7 +24,6 @@ Defines which allocator to use. Defaults to `std::allocator<Char>`.
 # Methods
 
 ## basic_writer
-`public` `noexcept`
 ```cpp
 basic_writer(bool, int) noexcept;
 ```
@@ -38,7 +37,6 @@ Specifies if the output is supposed to be formatted. Defaults to `false`.
 Specifies the initial level of indentation (1 level represents one tabulator). Defaults to `0`.
 
 ## operator()
-`public`
 ```c++
 template<typename ... DontCare>
 std::basic_ostream<Char, DontCare...>& operator()(std::basic_ostream<Char, DontCare...>&, const typename basic_null<Char, Traits, Allocator>::aliased_type&);
@@ -58,7 +56,6 @@ Reference to the stream used for writing.
 
 ***
 
-`public`
 ```c++
 template<typename ... DontCare>
 std::basic_ostream<Char, DontCare...>& operator()(std::basic_ostream<Char, DontCare...>&, const typename basic_string<Char, Traits, Allocator>::aliased_type&);
@@ -78,7 +75,6 @@ Reference to the stream used for writing.
 
 ***
 
-`public`
 ```c++
 template<typename ... DontCare>
 std::basic_ostream<Char, DontCare...>& operator()(std::basic_ostream<Char, DontCare...>&, const typename basic_number<Char, Traits, Allocator>::aliased_type&);
@@ -98,7 +94,6 @@ Reference to the stream used for writing.
 
 ***
 
-`public`
 ```c++
 template<typename ... DontCare>
 std::basic_ostream<Char, DontCare...>& operator()(std::basic_ostream<Char, DontCare...>&, const typename basic_array<Char, Traits, Allocator>::aliased_type&);
@@ -118,7 +113,6 @@ Reference to the stream used for writing.
 
 ***
 
-`public`
 ```c++
 template<typename ... DontCare>
 std::basic_ostream<Char, DontCare...>& operator()(std::basic_ostream<Char, DontCare...>&, const typename basic_object<Char, Traits, Allocator>::aliased_type&);
@@ -138,7 +132,6 @@ Reference to the stream used for writing.
 
 ***
 
-`public`
 ```c++
 template<typename ... DontCare>
 std::basic_ostream<Char, DontCare...>& operator()(std::basic_ostream<Char, DontCare...>&, const typename basic_boolean<Char, Traits, Allocator>::aliased_type&);
@@ -158,7 +151,6 @@ Reference to the stream used for writing.
 
 ***
 
-`public`
 ```c++
 template<typename ... DontCare>
 std::basic_ostream<Char, DontCare...>& operator()(std::basic_ostream<Char, DontCare...>&, const typename basic_variant<Char, Traits, Allocator>::aliased_type&);
@@ -177,7 +169,6 @@ The value to be serialized. Note that this is raw serialization and we expect th
 Reference to the stream used for writing.
 
 ## to
-`public`
 ```c++
 template<typename T>
 T& to(void);
@@ -190,7 +181,6 @@ The reference to the writer alternative `T` once created.
 
 ***
 
-`public`
 ```c++
 template<typename T>
 T& to(T&&);
