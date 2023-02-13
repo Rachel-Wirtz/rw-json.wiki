@@ -1,12 +1,10 @@
 ```c++
-template<typename Char, typename Traits, typename Allocator>
+template<
+    typename Char, 
+    typename Traits = std::char_traits<Char>, 
+    typename Allocator = std::allocator<Char>
+>
 class basic_variant;
-
-using variant    = basic_variant<char>;
-using wvariant   = basic_variant<wchar_t>;
-using u8variant  = basic_variant<char8_t>;
-using u16variant = basic_variant<char16_t>;
-using u32variant = basic_variant<char32_t>;
 ```
 Defines the variant value type.
 
