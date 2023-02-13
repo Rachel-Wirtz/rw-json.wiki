@@ -87,13 +87,30 @@ Represents the stored value.
 `public`
 ```c++
 template<typename T>
-basic_array& operator<<(auto T&);
+basic_array& operator<<(const T&);
 ```
 Creates the input mapping for certain types to be recognized as array.
 
 **Parameters**
 1) `const T&`\
 Specifies the value to assign. Has to match [is_native_array_input](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_array_input) requirements.
+
+**Returns**
+- `basic_array&`\
+The instance which was assigned to.
+
+***
+
+`public`
+```c++
+template<typename T, size_type N>
+basic_array& operator<<(const std::array<T, N>&);
+```
+Creates the input mapping for `std::array`. As `std::array` is fairly different from other containers we avoid complicated concept magic and just provide an overload for it.
+
+**Parameters**
+1) `const std::array<T, N>&`\
+Specifies the value to assign. `T` Has to match [is_mapped_input](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_mapped_input) requirements.
 
 **Returns**
 - `basic_array&`\
@@ -110,6 +127,22 @@ Creates the output mapping for certain types to be recognized as array.
 **Parameters**
 1) `T&`\
 Specifies the value to assign to. Has to match [is_native_array_output](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_array_output) requirements.
+
+**Returns**
+- `const basic_array&`\
+The instance which was assigned from.
+
+***
+`public` `const`
+```c++
+template<typename T, size_type N>
+const basic_array& operator>>(std::array<T, N>&) const;
+```
+Creates the output mapping for `std::array`. As `std::array` is fairly different from other containers we avoid complicated concept magic and just provide an overload for it.
+
+**Parameters**
+1) `std::array<T, N>&`\
+Specifies the value to assign to. `T` has to match [is_mapped_output](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_mapped_output) requirements.
 
 **Returns**
 - `const basic_array&`\
