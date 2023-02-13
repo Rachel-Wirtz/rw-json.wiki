@@ -90,7 +90,7 @@ Creates the input mapping for `std::array`. As `std::array` is fairly different 
 
 **Parameters**
 1) `const std::array<T, N>&`\
-Specifies the value to assign. `T` Has to match [is_mapped_input](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_mapped_input) requirements.
+Specifies the value to assign. `T` Has to match [is_user_input](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_user_input) requirements.
 
 **Returns**
 - `basic_array&`\
@@ -121,7 +121,7 @@ Creates the output mapping for `std::array`. As `std::array` is fairly different
 
 **Parameters**
 1) `std::array<T, N>&`\
-Specifies the value to assign to. `T` has to match [is_mapped_output](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_mapped_output) requirements.
+Specifies the value to assign to. `T` has to match [is_user_output](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_user_output) requirements.
 
 **Returns**
 - `const basic_array&`\
