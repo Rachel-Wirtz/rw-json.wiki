@@ -122,7 +122,7 @@ Defines the json writing grammar for all value types.
 template<typename T>
 concept is_input;
 ```
-Defines the basic requirements for a type to be used as input to the json library.
+Defines the requirements for a type to be used as input to the json library.
 
 **Requirements are fulfilled if:**
 * `T` is default constructible
@@ -134,7 +134,7 @@ Defines the basic requirements for a type to be used as input to the json librar
 template<typename T>
 concept is_output;
 ```
-Defines the basic requirements for a type to be used for output from the json library.
+Defines the requirements for a type to be used for output from the json library.
 
 **Requirements are fulfilled if:**
 * `T` is default constructible
@@ -194,7 +194,7 @@ struct MyType {
 template<typename T, typename JArray>
 concept is_default_array_input;
 ```
-Defines the basic requirements for a type to be used as input to `JArray` which is set according to the template specialization used for [basic_array](#basic_array).
+Defines the requirements for a type to be used as input to `JArray` which is set according to the template specialization used for [basic_array](#basic_array).
 
 **Requirements are fulfilled if:**
 * `T` fulfills [is_input](#is_input) requirements
@@ -206,7 +206,7 @@ Defines the basic requirements for a type to be used as input to `JArray` which 
 template<typename T, typename JArray>
 concept is_default_array_output;
 ```
-Defines the basic requirements for a type to be used as output from `JArray` which is set according to the template specialization used for [basic_array](#basic_array).
+Defines the requirements for a type to be used as output from `JArray` which is set according to the template specialization used for [basic_array](#basic_array).
 
 **Requirements are fulfilled if:**
 * `T` fulfills [is_output](#is_output) requirements
@@ -219,7 +219,7 @@ Defines the basic requirements for a type to be used as output from `JArray` whi
 template<typename T, typename JBoolean>
 concept is_default_boolean_input;
 ```
-Defines the basic requirements for a type to be used as input to `JBoolean` which is set according to the template specialization used for [basic_boolean](#basic_boolean).
+Defines the requirements for a type to be used as input to `JBoolean` which is set according to the template specialization used for [basic_boolean](#basic_boolean).
 
 **Requirements are fulfilled if:**
 * `T` is the same as `JBoolean::aliased_type`
@@ -229,7 +229,7 @@ Defines the basic requirements for a type to be used as input to `JBoolean` whic
 template<typename T, typename JBoolean>
 concept is_default_boolean_output;
 ```
-Defines the basic requirements for a type to be used as output from `JBoolean` which is set according to the template specialization used for [basic_boolean](#basic_boolean).
+Defines the requirements for a type to be used as output from `JBoolean` which is set according to the template specialization used for [basic_boolean](#basic_boolean).
 
 **Requirements are fulfilled if:**
 * `T` is the same as `JBoolean::aliased_type`
@@ -239,7 +239,7 @@ Defines the basic requirements for a type to be used as output from `JBoolean` w
 template<typename T, typename JNull>
 concept is_default_null_input;
 ```
-Defines the basic requirements for a type to be used as input to `JNull` which is set according to the template specialization used for [basic_null](#basic_null).
+Defines the requirements for a type to be used as input to `JNull` which is set according to the template specialization used for [basic_null](#basic_null).
 
 **Requirements are fulfilled if:**
 * `T` is the same as `JNull::aliased_type`
@@ -249,7 +249,7 @@ Defines the basic requirements for a type to be used as input to `JNull` which i
 template<typename T, typename JNull>
 concept is_default_null_output;
 ```
-Defines the basic requirements for a type to be used as output from `JNull` which is set according to the template specialization used for [basic_null](#basic_null).
+Defines the requirements for a type to be used as output from `JNull` which is set according to the template specialization used for [basic_null](#basic_null).
 
 **Requirements are fulfilled if:**
 * `T` is the same as `JNull::aliased_type`
@@ -258,7 +258,7 @@ Defines the basic requirements for a type to be used as output from `JNull` whic
 template<typename T, typename JNumber>
 concept is_default_number_input;
 ```
-Defines the basic requirements for a type to be used as input to `JNumber` which is set according to the template specialization used for [basic_number](#basic_number).
+Defines the requirements for a type to be used as input to `JNumber` which is set according to the template specialization used for [basic_number](#basic_number).
 
 **Requirements are fulfilled if:**
 * `T` is an arithmetic type
@@ -269,7 +269,7 @@ Defines the basic requirements for a type to be used as input to `JNumber` which
 template<typename T, typename JNumber>
 concept is_default_number_output;
 ```
-Defines the basic requirements for a type to be used as output from `JNumber` which is set according to the template specialization used for [basic_number](#basic_number).
+Defines the requirements for a type to be used as output from `JNumber` which is set according to the template specialization used for [basic_number](#basic_number).
 
 **Requirements are fulfilled if:**
 * `T` is an arithmetic type
@@ -279,7 +279,7 @@ Defines the basic requirements for a type to be used as output from `JNumber` wh
 template<typename T, typename JObject>
 concept is_default_object_input;
 ```
-Defines the basic requirements for a type to be used as input to `JObject` which is set according to the template specialization used for [basic_object](#basic_object).
+Defines the requirements for a type to be used as input to `JObject` which is set according to the template specialization used for [basic_object](#basic_object).
 
 **Requirements are fulfilled if:**
 * `T` fulfills [is_input](#is_input) requirements
@@ -292,7 +292,7 @@ Defines the basic requirements for a type to be used as input to `JObject` which
 template<typename T, typename JObject>
 concept is_default_object_output;
 ```
-Defines the basic requirements for a type to be used as output from `JObject` which is set according to the template specialization used for [basic_object](#basic_object).
+Defines the requirements for a type to be used as output from `JObject` which is set according to the template specialization used for [basic_object](#basic_object).
 
 **Requirements are fulfilled if:**
 * `T` fulfills [is_output](#is_output) requirements
