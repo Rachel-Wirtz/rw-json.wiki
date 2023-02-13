@@ -180,6 +180,89 @@ Specifies the index of which value to access. Careful however, as indices greate
 - `value_type&`\
 Reference to the value at the given index.
 
+## begin
+`public` `const` `noexcept`
+```c++
+const_iterator begin(void) const noexcept;
+```
+Provides the begin iterator.
+
+**Returns**
+- `const_iterator`\
+Iterator to the first element of the array.
+
+***
+
+`public` `noexcept`
+```c++
+iterator begin(void) noexcept;
+```
+Provides the begin iterator.
+
+**Returns**
+- `iterator`\
+Iterator to the first element of the array.
+
+## cbegin
+`public` `const` `noexcept`
+```c++
+const_iterator cbegin(void) const noexcept;
+```
+Provides the begin iterator.
+
+**Returns**
+- `const_iterator`\
+Iterator to the first element of the array.
+
+## cend
+`public` `const` `noexcept`
+```c++
+const_iterator cend(void) const noexcept;
+```
+Provides the end iterator.
+
+**Returns**
+- `const_iterator`\
+Iterator for the end of the array.
+
+## contains
+`public` `const` `noexcept`
+```c++
+bool contains(size_type) const noexcept;
+```
+Determines whether an element at a given index exists.
+
+**Parameters**
+1) `size_type`\
+The index to check for existence of an element.
+
+**Returns**
+- `bool`\
+`true` if an element exists at the given index, `false` otherwise.
+
+## end
+`public` `const` `noexcept`
+```c++
+const_iterator end(void) const noexcept;
+```
+Provides the end iterator.
+
+**Returns**
+- `const_iterator`\
+Iterator for the end of the array.
+
+***
+
+`public` `noexcept`
+```c++
+iterator end(void) noexcept;
+```
+Provides the end iterator.
+
+**Returns**
+- `iterator`\
+Iterator to the end of the array.
+
 ## get
 `public` `const` `noexcept`
 ```c++
@@ -201,3 +284,14 @@ Enables access to the stored value.
 **Returns**
 - `aliased_type&`\
 Reference to the value stored.
+
+## size
+`public` `const` `noexcept`
+```c++
+size_type size(void) const noexcept;
+```
+Provides the array's size.
+
+**Returns**
+- `size_type`\
+The number of elements currently stored.
