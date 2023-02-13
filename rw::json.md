@@ -37,6 +37,11 @@ Deserializes values from json.
 
 ### Aliases
 ```c++
+using deserializer    = basic_deserializer<char>;
+using wdeserializer   = basic_deserializer<wchar_t>;
+using u8deserializer  = basic_deserializer<char8_t>;
+using u16deserializer = basic_deserializer<char16_t>;
+using u32deserializer = basic_deserializer<char32_t>;
 ```
 
 ## [basic_null](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::null)
@@ -97,6 +102,11 @@ Serializes values into json.
 
 ### Aliases
 ```c++
+using serializer    = basic_serializer<char>;
+using wserializer   = basic_serializer<wchar_t>;
+using u8serializer  = basic_serializer<char8_t>;
+using u16serializer = basic_serializer<char16_t>;
+using u32serializer = basic_serializer<char32_t>;
 ```
 
 ## [basic_string](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::string)
@@ -183,161 +193,3 @@ Concept to detect if type `T` has known json grammar for reading, so the followi
 ```c++
 std::basic_istream& reader::operator()(std::basic_istream&, T&) const;
 ```
-
-# Methods
-
-## basic_json
-`protected` `constexpr` `noexcept`
-```c++    
-constexpr basic_json() noexcept;
-```
-Default constructor.
-
-***
-
-`protected` `constexpr` `noexcept`
-```c++    
-constexpr basic_json(const basic_json&) noexcept;
-```
-Copy constructor.
-
-**Parameters**
-1) `const basic_json&`\
-Specifies from which instance to copy from.
-
-***
-
-`protected` `constexpr` `noexcept`
-```c++    
-constexpr basic_json(basic_json&&) noexcept;
-```
-Move constructor.
-
-**Parameters**
-1) `basic_json&&`\
-Specifies which instance to move from.
-
-
-## ~basic_json
-`protected` `constexpr` `noexcept`
-```c++
-constexpr ~basic_json() noexcept;
-```
-The destructor is protected and defaulted.
-
-## operator=
-`protected` `constexpr` `noexcept`
-```c++
-constexpr basic_json& operator=(const basic_json&) noexcept;
-```
-Copy assignment operator.
-
-**Parameters**
-1) `const basic_json&`\
-Specifies which instance to copy from.
-
-**Returns**
-- `basic_json&`\
-The instance which was copied into.
-
-***
-
-`protected` `constexpr` `noexcept`
-```c++
-constexpr basic_json& operator=(basic_json&&) noexcept;
-```
-Move assignment operator.
-
-**Parameters**
-1) `basic_json&&`\
-Specifies which instance to move from.
-
-**Returns**
-- `basic_json&`\
-The instance which was moved into.
-
-## serialize
-`public` `static` `noexcept`
-```c++
-static std::optional<std::exception> serialize(std::basic_ostream&, const T&, bool = false, int = 0) noexcept;
-```
-Serializes a value into a stream.
-
-**Parameters**
-1) `std::basic_ostream&`\
-Specifies the stream from which to read from. The stream's character type needs to match the [Char](#template-parameters) template parameter.
-
-2) `const T&`\
-Specifies the value to serialize. It needs to fulfill [inputable](#inputable) and/or [writeable](#writable) requirements and is not allowed to be a pointer type.
-
-3) `bool`\
-Defines if the output should be formatted (spaces, new lines, tabulators, etc.). Defaults to `false`.
-
-4) `int`\
-If the output is specified to be formatted it specifies the starting indentation level. 1 indentation level = 1 tabulator. Defaults to `0`.
-
-**Returns**
-- `std::optional<std::exception>`\
-Exceptions thrown in the serialization process are catched and returned, if any.
-
-***
-
-`public` `static` `noexcept`
-```c++
-static std::optional<std::exception> serialize(std::basic_string&, const T&, bool = false, int = 0) noexcept;
-```
-Serializes a value into a string.
-
-**Parameters**
-1) `std::basic_string&`\
-Specifies the string from which to read from. The strings's character type needs to match the [Char](#template-parameters) template parameter.
-
-2) `const T&`\
-Specifies the value to serialize. It needs to fulfill [inputable](#inputable) and/or [writeable](#writable) requirements and is not allowed to be a pointer type.
-
-3) `bool`\
-Defines if the output should be formatted (spaces, new lines, tabulators, etc.). Defaults to `false`.
-
-4) `int`\
-If the output is specified to be formatted it specifies the starting indentation level. 1 indentation level = 1 tabulator. Defaults to `0`.
-
-**Returns**
-- `std::optional<std::exception>`\
-Exceptions thrown in the serialization process are catched and returned, if any.
-
-## deserialize
-`public` `static` `noexcept`
-```c++
-static std::optional<std::exception> deserialize(std::basic_istream&, T&) noexcept;
-```
-Deserializes a value from a stream.
-
-**Parameters**
-1) `std::basic_istream&`\
-Specifies the stream from which to read from. The streams's character type needs to match the [Char](#template-parameters) template parameter.
-
-2) `T&`\
-Specifies the value to serialize. It needs to fulfill [outputable](#outputable) and/or [readable](#reable) requirements and is not allowed to be a pointer type.
-
-**Returns**
-- `std::optional<std::exception>`\
-Exceptions thrown in the deserialization process are catched and returned, if any.
-
-***
-
-`public` `static` `noexcept`
-```c++
-static std::optional<std::exception> deserialize(const std::basic_string&, T&) noexcept;
-```
-Deserializes a value from a string.
-
-**Parameters**
-1) `const std::basic_string&`\
-Specifies the string from which to read from. The strings's character type needs to match the [Char](#template-parameters) template parameter.
-
-2) `T&`\
-Specifies the value to serialize. It needs to fulfill [outputable](#outputable) and/or [readable](#readable) requirements and is not allowed to be a pointer type.
-
-**Returns**
-- `std::optional<std::exception>`\
-Exceptions thrown in the deserialization process are catched and returned, if any.
