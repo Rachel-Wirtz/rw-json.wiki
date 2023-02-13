@@ -65,8 +65,8 @@ Serializes a null value into json.
 1) `std::basic_ostream<Char, DontCare...>&`\
 The stream to use for writing.
 
-2) `const basic_null<Char, Traits, Allocator>&`\
-The value to be serialized.
+2) `const typename basic_null<Char, Traits, Allocator>::aliased_type&`\
+The value to be serialized. Note that this is raw serialization and we expect the underlying type.
 
 **Returns**
 - `std::basic_ostream<Char, DontCare...>&`\
@@ -85,8 +85,8 @@ Serializes a string value into json.
 1) `std::basic_ostream<Char, DontCare...>&`\
 The stream to use for writing.
 
-2) `const basic_string<Char, Traits, Allocator>&`\
-The value to be serialized.
+2) `const typename basic_string<Char, Traits, Allocator>::aliased_type&`\
+The value to be serialized. Note that this is raw serialization and we expect the underlying type.
 
 **Returns**
 - `std::basic_ostream<Char, DontCare...>&`\
@@ -105,8 +105,8 @@ Serializes a number value into json.
 1) `std::basic_ostream<Char, DontCare...>&`\
 The stream to use for writing.
 
-2) `const basic_number<Char, Traits, Allocator>&`\
-The value to be serialized.
+2) `const typename basic_number<Char, Traits, Allocator>::aliased_type&`\
+The value to be serialized. Note that this is raw serialization and we expect the underlying type.
 
 **Returns**
 - `std::basic_ostream<Char, DontCare...>&`\
@@ -125,8 +125,8 @@ Serializes an array value into json.
 1) `std::basic_ostream<Char, DontCare...>&`\
 The stream to use for writing.
 
-2) `const basic_array<Char, Traits, Allocator>&`\
-The value to be serialized.
+2) `const typename basic_array<Char, Traits, Allocator>::aliased_type&`\
+The value to be serialized. Note that this is raw serialization and we expect the underlying type.
 
 **Returns**
 - `std::basic_ostream<Char, DontCare...>&`\
@@ -145,8 +145,8 @@ Serializes an object value into json.
 1) `std::basic_ostream<Char, DontCare...>&`\
 The stream to use for writing.
 
-2) `const basic_object<Char, Traits, Allocator>&`\
-The value to be serialized.
+2) `const typename basic_object<Char, Traits, Allocator>::aliased_type&`\
+The value to be serialized. Note that this is raw serialization and we expect the underlying type.
 
 **Returns**
 - `std::basic_ostream<Char, DontCare...>&`\
@@ -165,8 +165,8 @@ Serializes a boolean value into json.
 1) `std::basic_ostream<Char, DontCare...>&`\
 The stream to use for writing.
 
-2) `const basic_boolean<Char, Traits, Allocator>&`\
-The value to be serialized.
+2) `const typename basic_boolean<Char, Traits, Allocator>::aliased_type&`\
+The value to be serialized. Note that this is raw serialization and we expect the underlying type.
 
 **Returns**
 - `std::basic_ostream<Char, DontCare...>&`\
@@ -185,8 +185,8 @@ Serializes a variant value into json.
 1) `std::basic_ostream<Char, DontCare...>&`\
 The stream to use for writing.
 
-2) `const basic_variant<Char, Traits, Allocator>&`\
-The value to be serialized.
+2) `const typename basic_variant<Char, Traits, Allocator>::aliased_type&`\
+The value to be serialized. Note that this is raw serialization and we expect the underlying type.
 
 **Returns**
 - `std::basic_ostream<Char, DontCare...>&`\
