@@ -45,7 +45,7 @@ Represents the stored value.
 `public`
 ```c++
 template<typename T>
-basic_boolean& operator<<(auto T&);
+basic_boolean& operator<<(const T&);
 ```
 Creates the input mapping for certain types to be recognized as boolean.
 
