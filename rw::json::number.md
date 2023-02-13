@@ -1,12 +1,10 @@
 ```c++
-template<typename Char, typename Traits, typename Allocator>
+template<
+    typename Char, 
+    typename Traits = std::char_traits<Char>, 
+    typename Allocator = std::allocator<Char>
+>
 class basic_number;
-
-using number    = basic_number<char>;
-using wnumber   = basic_number<wchar_t>;
-using u8number  = basic_number<char8_t>;
-using u16number = basic_number<char16_t>;
-using u32number = basic_number<char32_t>;
 ```
 Defines the number value type.
 
