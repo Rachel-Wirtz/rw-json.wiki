@@ -23,61 +23,61 @@ Defines which allocator to use. Defaults to `std::allocator<Char>`.
 
 # Aliases
 
-## value_type
+## null_type
 `public`
 ```cpp
-using value_type = basic_variant<Char, Traits, Allocator>;
+using null_type = basic_null<Char, Traits, Allocator>;
 ```
-Defines the type stored into the variant.
+Defines the null type to use.
 
-## allocator_type
+## string_type
 `public`
 ```cpp
-using allocator_type = typename rebind_alloc_t<Allocator, value_type>;
+using string_type = basic_string<Char, Traits, Allocator>;
 ```
-Defines the allocator to use. Note that the classes `Allocator` gets rebound to match `value_type`.
+Defines the string type to use.
+
+## number_type
+`public`
+```cpp
+using number_type = basic_number<Char, Traits, Allocator>;
+```
+Defines the number type to use.
+
+## array_type
+`public`
+```cpp
+using array_type = basic_array<Char, Traits, Allocator>;
+```
+Defines the array type to use.
+
+## object_type
+`public`
+```cpp
+using object_type = basic_object<Char, Traits, Allocator>;
+```
+Defines the object type to use.
+
+## boolean_type
+`public`
+```cpp
+using boolean_type = basic_boolean<Char, Traits, Allocator>;
+```
+Defines the boolean type to use.
 
 ## aliased_type
 `public`
 ```cpp 
-using aliased_type = std::vector<value_type, allocator_type>;
+using aliased_type = std::variant<null_type, string_type, number_type, array_type, object_type, boolean_type>;
 ```
-Represents the container used internally.
-
-## size_type
-`public`
-```cpp 
-using size_type = typename aliased_type::size_type;
-```
-Adopts the size type from aliased_type, usually `std::size_t`.
-
-## difference_type
-`public`
-```cpp 
-using difference_type = typename aliased_type::difference_type;
-```
-Adopts the difference type from aliased_type, usually `std::ptrdiff_t`.
-
-## iterator
-`public`
-```cpp 
-using iterator = typename aliased_type::iterator;
-```
-Adopts iterator from aliased_type.
-
-## const_iterator
-`public`
-```cpp 
-using const_iterator = typename aliased_type::const_iterator;
-```
-Adopts const_iterator from aliased_type.
+Represents the type which is used internally.
 
 # Members
 
 ## _Value
 `private`
 ```c++
-aliased_type _Value{};
+aliased_type _Value{ null_type{} };
 ```
 Represents the stored value.
 
@@ -89,7 +89,7 @@ Represents the stored value.
 template<typename T>
 basic_variant& operator<<(const T&);
 ```
-Creates the input mapping for certain types to be recognized as variant.
+Creates the input mapping for certain types to be recognized as variant alternative.
 
 **Parameters**
 1) `const T&`\
@@ -103,14 +103,31 @@ The instance which was assigned to.
 
 `public`
 ```c++
-template<typename T, size_type N>
-basic_variant& operator<<(const std::variant<T, N>&);
+template<typename T, typename Deleter>
+basic_variant& operator<<(const std::unique_ptr<T, Deleter>&);
 ```
-Creates the input mapping for `std::variant`. As `std::variant` is fairly different from other containers we avoid complicated concept magic and just provide an overload for it.
+Ensures an automatic mapping of any type against it's corresponding `std::unique_ptr`. If the pointer is `nullptr` the variant alternative `null_type` is set. Otherwise the pointer is dereferenced and passed to the mapping for `T`.
 
 **Parameters**
-1) `const std::variant<T, N>&`\
-Specifies the value to assign. `T` Has to match [is_mapped_input](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_mapped_input) requirements.
+1) `const std::unique_ptr<T, Deleter>&`\
+Specifies the value to assign. `T` Has to match [is_native_variant_input](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_variant_input) requirements.
+
+**Returns**
+- `basic_variant&`\
+The instance which was assigned to.
+
+***
+
+`public`
+```c++
+template<typename T>
+basic_variant& operator<<(const std::shared_ptr<T>&);
+```
+Ensures an automatic mapping of any type against it's corresponding `std::shared_ptr`. If the pointer is `nullptr` the variant alternative `null_type` is set. Otherwise the pointer is dereferenced and passed to the mapping for `T`.
+
+**Parameters**
+1) `const std::shared_ptr<T>&`\
+Specifies the value to assign. `T` Has to match [is_native_variant_input](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_variant_input) requirements.
 
 **Returns**
 - `basic_variant&`\
@@ -122,11 +139,11 @@ The instance which was assigned to.
 template<typename T>
 const basic_variant& operator>>(T&) const;
 ```
-Creates the output mapping for certain types to be recognized as variant.
+Creates the output mapping for certain types to be recognized as variant alternative.
 
 **Parameters**
 1) `T&`\
-Specifies the value to assign to. Has to match [is_native_variant_output](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_variant_output) requirements.
+Specifies the value to assign. Has to match [is_native_variant_output](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_variant_output) requirements.
 
 **Returns**
 - `const basic_variant&`\
@@ -136,14 +153,77 @@ The instance which was assigned from.
 
 `public` `const`
 ```c++
-template<typename T, size_type N>
-const basic_variant& operator>>(std::variant<T, N>&) const;
+template<typename T, typename Deleter>
+const basic_variant& operator>>(std::unique_ptr<T, Deleter>&) const;
 ```
-Creates the output mapping for `std::variant`. As `std::variant` is fairly different from other containers we avoid complicated concept magic and just provide an overload for it.
+Ensures an automatic mapping of any type against it's corresponding `std::unique_ptr`. If the current variant alternative is `null_type`, the pointer is resetted to `nullptr`. Othewise, the pointer is initialized, if `nullptr`, dereferenced and passed over to the mapping for `T`.
 
 **Parameters**
-1) `std::variant<T, N>&`\
-Specifies the value to assign to. `T` has to match [is_mapped_output](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_mapped_output) requirements.
+1) `std::unique_ptr<T, Deleter>&`\
+Specifies the value to assign to. `T` Has to match [is_native_variant_output](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_variant_output) requirements.
+
+**Returns**
+- `const basic_variant&`\
+The instance which was assigned from.
+
+***
+
+`public` `const`
+```c++
+template<typename T>
+const basic_variant& operator>>(std::shared_ptr<T>&) const;
+```
+Ensures an automatic mapping of any type against it's corresponding `std::shared_ptr`. If the current variant alternative is `null_type`, the pointer is resetted to `nullptr`. Othewise, the pointer is initialized, if `nullptr`, dereferenced and passed over to the mapping for `T`.
+
+**Parameters**
+1) `std::shared_ptr<T>&`\
+Specifies the value to assign to. `T` Has to match [is_native_variant_output](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_variant_output) requirements.
+
+**Returns**
+- `const basic_variant&`\
+The instance which was assigned from.
+
+## as
+`public` `const`, `noexcept`
+```c++
+template<typename T>
+const T& as(const T&) const noexcept;
+```
+Enables access to the variant alternative `T`. `T` has to match [is_variant_alternative](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_variant_alternative) requirements.
+
+**Parameters**
+1) `const T&`\
+If the variant currently doesn't hold the alternative of type `T`, the reference provided here is returned.
+
+**Returns**
+- `const T&`\
+Reference to the variant alternative `T`.
+
+***
+
+`public` `const`
+```c++
+template<typename T>
+const T& as(void) const;
+```
+Enables access to the variant alternative `T`. `T` has to match [is_variant_alternative](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_variant_alternative) requirements.
+
+**Returns**
+- `const T&`\
+Reference to the variant alternative `T`.
+
+***
+
+`public` `const`
+```c++
+template<typename T>
+const basic_variant& operator>>(std::shared_ptr<T>&) const;
+```
+Ensures an automatic mapping of any type against it's corresponding `std::shared_ptr`. If the the current variant alternative is `null_type` the pointer is resetted. Otherwise the pointer is initialized, if `nullptr`, dereferenced and passed to the corresponding mapping for `T`.
+
+**Parameters**
+1) `std::shared_ptr<T>&`\
+Specifies the value to assign to. `T` has to match is_native_variant_output](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_variant_output) requirements.
 
 **Returns**
 - `const basic_variant&`\
