@@ -194,7 +194,7 @@ struct MyType {
 template<typename T, typename JArray>
 concept is_default_array_input;
 ```
-Defines the basic requirements for a type to be used as input to `JArray` which is set according to the template spezialization used for [basic_array](#basic_array).
+Defines the basic requirements for a type to be used as input to `JArray` which is set according to the template specialization used for [basic_array](#basic_array).
 
 **Requirements are fulfilled if:**
 * `T` fulfills [is_input](#is_input) requirements
@@ -206,10 +206,30 @@ Defines the basic requirements for a type to be used as input to `JArray` which 
 template<typename T, typename JArray>
 concept is_default_array_output;
 ```
-Defines the basic requirements for a type to be used as ouput from `JArray` which is set according to the template spezialization used for [basic_array](#basic_array).
+Defines the basic requirements for a type to be used as output from `JArray` which is set according to the template specialization used for [basic_array](#basic_array).
 
 **Requirements are fulfilled if:**
 * `T` fulfills [is_output](#is_output) requirements
 * `T` is a container with `begin` and `end` methods and defines a `value_type` alias
 * `T` defines `T::value_type& emplace_back()`
 * `T::value_type` fulfills [is_mapped_output](#is_mapped_output) requirements against [basic_variant](#basic_variant)
+
+## is_default_boolean_input
+```c++
+template<typename T, typename JBoolean>
+concept is_default_boolean_input;
+```
+Defines the basic requirements for a type to be used as input to `JBoolean` which is set according to the template specialization used for [basic_boolean](#basic_boolean).
+
+**Requirements are fulfilled if:**
+* `T` is the same as `JBoolean::aliased_type`
+
+## is_default_boolean_output
+```c++
+template<typename T, typename JBoolean>
+concept is_default_boolean_output;
+```
+Defines the basic requirements for a type to be used as output from `JBoolean` which is set according to the template specialization used for [basic_boolean](#basic_boolean).
+
+**Requirements are fulfilled if:**
+* `T` is the same as `JBoolean::aliased_type`
