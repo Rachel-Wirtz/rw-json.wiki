@@ -1,12 +1,10 @@
 ```c++
-template<typename Char, typename Traits, typename Allocator>
+template<
+    typename Char, 
+    typename Traits = std::char_traits<Char>, 
+    typename Allocator = std::allocator<Char>
+>
 class basic_reader;
-
-using reader    = basic_reader<char>;
-using wreader   = basic_reader<wchar_t>;
-using u8reader  = basic_reader<char8_t>;
-using u16reader = basic_reader<char16_t>;
-using u32reader = basic_reader<char32_t>;
 ```
 Defines the grammar for when data is deserialized from json.
 
