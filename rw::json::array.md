@@ -1,5 +1,9 @@
 ```c++
-template<typename Char, typename Traits, typename Allocator>
+template<
+    typename Char, 
+    typename Traits = std::char_traits<Char>, 
+    typename Allocator = std::allocator<Char>
+>
 class basic_array;
 ```
 Defines the array value type.
