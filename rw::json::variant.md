@@ -24,49 +24,42 @@ Defines which allocator to use. Defaults to `std::allocator<Char>`.
 # Aliases
 
 ## null_type
-`public`
 ```cpp
 using null_type = basic_null<Char, Traits, Allocator>;
 ```
 Defines the null type to use.
 
 ## string_type
-`public`
 ```cpp
 using string_type = basic_string<Char, Traits, Allocator>;
 ```
 Defines the string type to use.
 
 ## number_type
-`public`
 ```cpp
 using number_type = basic_number<Char, Traits, Allocator>;
 ```
 Defines the number type to use.
 
 ## array_type
-`public`
 ```cpp
 using array_type = basic_array<Char, Traits, Allocator>;
 ```
 Defines the array type to use.
 
 ## object_type
-`public`
 ```cpp
 using object_type = basic_object<Char, Traits, Allocator>;
 ```
 Defines the object type to use.
 
 ## boolean_type
-`public`
 ```cpp
 using boolean_type = basic_boolean<Char, Traits, Allocator>;
 ```
 Defines the boolean type to use.
 
 ## aliased_type
-`public`
 ```cpp 
 using aliased_type = std::variant<null_type, string_type, number_type, array_type, object_type, boolean_type>;
 ```
@@ -75,7 +68,6 @@ Represents the type which is used internally.
 # Methods
 
 ## operator<<
-`public`
 ```c++
 template<typename T>
 basic_variant& operator<<(const T&);
@@ -92,7 +84,6 @@ The instance which was assigned to.
 
 ***
 
-`public`
 ```c++
 template<typename T, typename Deleter>
 basic_variant& operator<<(const std::unique_ptr<T, Deleter>&);
@@ -109,7 +100,6 @@ The instance which was assigned to.
 
 ***
 
-`public`
 ```c++
 template<typename T>
 basic_variant& operator<<(const std::shared_ptr<T>&);
@@ -125,7 +115,6 @@ Specifies the value to assign. `T` Has to match [is_native_variant_input](https:
 The instance which was assigned to.
 
 ## operator>>
-`public` `const`
 ```c++
 template<typename T>
 const basic_variant& operator>>(T&) const;
@@ -142,7 +131,6 @@ The instance which was assigned from.
 
 ***
 
-`public` `const`
 ```c++
 template<typename T, typename Deleter>
 const basic_variant& operator>>(std::unique_ptr<T, Deleter>&) const;
@@ -159,7 +147,6 @@ The instance which was assigned from.
 
 ***
 
-`public` `const`
 ```c++
 template<typename T>
 const basic_variant& operator>>(std::shared_ptr<T>&) const;
@@ -175,7 +162,6 @@ Specifies the value to assign to. `T` Has to match [is_native_variant_output](ht
 The instance which was assigned from.
 
 ## as
-`public` `const`, `noexcept`
 ```c++
 template<typename T>
 const T& as(const T&) const noexcept;
@@ -192,7 +178,6 @@ Reference to the variant alternative `T`.
 
 ***
 
-`public` `noexcept`
 ```c++
 template<typename T>
 T& as(T&) noexcept;
@@ -209,7 +194,6 @@ Reference to the variant alternative `T`.
 
 ***
 
-`public` `const`
 ```c++
 template<typename T>
 const T& as(void) const;
@@ -222,7 +206,6 @@ Reference to the variant alternative `T`.
 
 ***
 
-`public`
 ```c++
 template<typename T>
 T& as(void);
@@ -234,7 +217,6 @@ Enables access to the variant alternative `T`. `T` has to match [is_variant_alte
 Reference to the variant alternative `T`.
 
 ## get
-`public` `const` `noexcept`
 ```c++
 const aliased_type& get(void) const noexcept;
 ```
@@ -245,7 +227,7 @@ Enables access to the stored value.
 Reference to the value stored.
 
 ***
-`public` `noexcept`
+
 ```c++
 aliased_type& get(void) noexcept;
 ```
@@ -256,7 +238,6 @@ Enables access to the stored value.
 Reference to the value stored.
 
 ## is
-`public` `const` `noexcept`
 ```c++
 template<typename T>
 bool is(void) const noexcept;
@@ -268,7 +249,6 @@ Determines if the variant is currently holding the alternative `T`. `T` has to m
 `true` if the variant holds a value of type `T`, `false` otherwise.
 
 ## to
-`public`
 ```c++
 template<typename T>
 T& to(void);
@@ -281,7 +261,6 @@ The reference to the variant alternative `T` once created.
 
 ***
 
-`public`
 ```c++
 template<typename T>
 T& to(T&&);
