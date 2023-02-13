@@ -1,12 +1,10 @@
 ```c++
-template<typename Char, typename Traits, typename Allocator>
+template<
+    typename Char, 
+    typename Traits = std::char_traits<Char>, 
+    typename Allocator = std::allocator<Char>
+>
 class basic_null;
-
-using null    = basic_null<char>;
-using wnull   = basic_null<wchar_t>;
-using u8null  = basic_null<char8_t>;
-using u16null = basic_null<char16_t>;
-using u32null = basic_null<char32_t>;
 ```
 Defines the null value type.
 
