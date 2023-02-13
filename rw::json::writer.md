@@ -57,7 +57,7 @@ Specifies the initial level of indentation (1 level represents one tabulator). D
 `public`
 ```c++
 template<typename ... DontCare>
-std::basic_ostream<Char, DontCare...>& operator()(std::basic_ostream<Char, DontCare...>&, const basic_null<Char, Traits, Allocator>&);
+std::basic_ostream<Char, DontCare...>& operator()(std::basic_ostream<Char, DontCare...>&, const typename basic_null<Char, Traits, Allocator>::aliased_type&);
 ```
 Serializes a null value into json.
 
@@ -77,7 +77,7 @@ Reference to the stream used for writing.
 `public`
 ```c++
 template<typename ... DontCare>
-std::basic_ostream<Char, DontCare...>& operator()(std::basic_ostream<Char, DontCare...>&, const basic_string<Char, Traits, Allocator>&);
+std::basic_ostream<Char, DontCare...>& operator()(std::basic_ostream<Char, DontCare...>&, const typename basic_string<Char, Traits, Allocator>::aliased_type&);
 ```
 Serializes a string value into json.
 
@@ -97,7 +97,7 @@ Reference to the stream used for writing.
 `public`
 ```c++
 template<typename ... DontCare>
-std::basic_ostream<Char, DontCare...>& operator()(std::basic_ostream<Char, DontCare...>&, const basic_number<Char, Traits, Allocator>&);
+std::basic_ostream<Char, DontCare...>& operator()(std::basic_ostream<Char, DontCare...>&, const typename basic_number<Char, Traits, Allocator>::aliased_type&);
 ```
 Serializes a number value into json.
 
@@ -117,7 +117,7 @@ Reference to the stream used for writing.
 `public`
 ```c++
 template<typename ... DontCare>
-std::basic_ostream<Char, DontCare...>& operator()(std::basic_ostream<Char, DontCare...>&, const basic_array<Char, Traits, Allocator>&);
+std::basic_ostream<Char, DontCare...>& operator()(std::basic_ostream<Char, DontCare...>&, const typename basic_array<Char, Traits, Allocator>::aliased_type&);
 ```
 Serializes an array value into json.
 
@@ -137,7 +137,7 @@ Reference to the stream used for writing.
 `public`
 ```c++
 template<typename ... DontCare>
-std::basic_ostream<Char, DontCare...>& operator()(std::basic_ostream<Char, DontCare...>&, const basic_object<Char, Traits, Allocator>&);
+std::basic_ostream<Char, DontCare...>& operator()(std::basic_ostream<Char, DontCare...>&, const typename basic_object<Char, Traits, Allocator>::aliased_type&);
 ```
 Serializes an object value into json.
 
@@ -157,7 +157,7 @@ Reference to the stream used for writing.
 `public`
 ```c++
 template<typename ... DontCare>
-std::basic_ostream<Char, DontCare...>& operator()(std::basic_ostream<Char, DontCare...>&, const basic_boolean<Char, Traits, Allocator>&);
+std::basic_ostream<Char, DontCare...>& operator()(std::basic_ostream<Char, DontCare...>&, const typename basic_boolean<Char, Traits, Allocator>::aliased_type&);
 ```
 Serializes a boolean value into json.
 
@@ -177,7 +177,7 @@ Reference to the stream used for writing.
 `public`
 ```c++
 template<typename ... DontCare>
-std::basic_ostream<Char, DontCare...>& operator()(std::basic_ostream<Char, DontCare...>&, const basic_variant<Char, Traits, Allocator>&);
+std::basic_ostream<Char, DontCare...>& operator()(std::basic_ostream<Char, DontCare...>&, const typename basic_variant<Char, Traits, Allocator>::aliased_type&);
 ```
 Serializes a variant value into json.
 
