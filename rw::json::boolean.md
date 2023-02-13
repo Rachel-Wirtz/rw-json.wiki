@@ -10,6 +10,17 @@ using u32boolean = basic_boolean<char32_t>;
 ```
 Defines the boolean value type.
 
+# Template Arguments
+
+## Char
+Defines which character type to use.
+
+## Traits
+Defines which character traits to use. Defaults to `std::char_traits<Char>`.
+
+## Allocator
+Defines which allocator to use. Defaults to `std::allocator<Char>`.
+
 # Aliases
 
 ## aliased_type
