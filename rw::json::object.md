@@ -23,24 +23,44 @@ Defines which allocator to use. Defaults to `std::allocator<Char>`.
 
 # Aliases
 
-## value_type
+## key_type
 `public`
 ```cpp
-using value_type = basic_variant<Char, Traits, Allocator>;
+using key_type = std::basic_string<Char, Traits, Allocator>;
+```
+Defines the key type to be used.
+
+## mapped_type
+`public`
+```cpp
+using mapped_type = basic_variant<Char, Traits, Allocator>;
 ```
 Defines the type stored into the object.
+
+## hasher
+`public`
+```cpp
+using hasher = std::hash<key_type>;
+```
+Defines which has function to use for the keys.
+
+## key_equal
+```cpp
+using key_equal = std::equal_to<key_type>;
+```
+Defines which comparison function to use for the keys.
 
 ## allocator_type
 `public`
 ```cpp
-using allocator_type = typename rebind_alloc_t<Allocator, value_type>;
+using allocator_type = typename rebind_alloc_t<Allocator, std::pair<const key_type, mapped_type>>;
 ```
-Defines the allocator to use. Note that the classes `Allocator` gets rebound to match `value_type`.
+Defines the allocator to use. Note that the classes `Allocator` gets rebound to match `std::pair<const key_type, mapped_type>`.
 
 ## aliased_type
 `public`
 ```cpp 
-using aliased_type = std::vector<value_type, allocator_type>;
+using aliased_type = std::unordered_map<key_type, mapped_type, hasher, key_equal, allocator_type>;
 ```
 Represents the container used internally.
 
@@ -99,23 +119,6 @@ Specifies the value to assign. Has to match [is_native_object_input](https://git
 - `basic_object&`\
 The instance which was assigned to.
 
-***
-
-`public`
-```c++
-template<typename T, size_type N>
-basic_object& operator<<(const std::object<T, N>&);
-```
-Creates the input mapping for `std::object`. As `std::object` is fairly different from other containers we avoid complicated concept magic and just provide an overload for it.
-
-**Parameters**
-1) `const std::object<T, N>&`\
-Specifies the value to assign. `T` Has to match [is_mapped_input](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_mapped_input) requirements.
-
-**Returns**
-- `basic_object&`\
-The instance which was assigned to.
-
 ## operator>>
 `public` `const`
 ```c++
@@ -132,53 +135,52 @@ Specifies the value to assign to. Has to match [is_native_object_output](https:/
 - `const basic_object&`\
 The instance which was assigned from.
 
-***
-
-`public` `const`
-```c++
-template<typename T, size_type N>
-const basic_object& operator>>(std::object<T, N>&) const;
-```
-Creates the output mapping for `std::object`. As `std::object` is fairly different from other containers we avoid complicated concept magic and just provide an overload for it.
-
-**Parameters**
-1) `std::object<T, N>&`\
-Specifies the value to assign to. `T` has to match [is_mapped_output](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_mapped_output) requirements.
-
-**Returns**
-- `const basic_object&`\
-The instance which was assigned from.
-
 ## operator[]
 `public` `const`
 ```c++
-const value_type& operator[](size_type) const;
+const mapped_type& operator[](const key_type&) const;
 ```
-Enables access to elements by index. 
+Enables access to elements by key. 
 
 **Parameters**
-1) `size_type`\
-Specifies the index of which value to access.
+1) `const key_type&`\
+Specifies the key of which value to access.
 
 **Returns**
-- `const value_type&`\
+- `const mapped_type&`\
 Reference to the value at the given index.
 
 ***
 
 `public`
 ```c++
-value_type& operator[](size_type);
+mapped_type& operator[](const key_type&);
 ```
-Enables access to elements by index. 
+Enables access to elements by key. 
 
 **Parameters**
-1) `size_type`\
-Specifies the index of which value to access. Careful however, as indices greater than size will result in values to be inserted until the index provided is satisfied. Therefor calling this method providing the current size of the object, results in 1 element to be added.
+1) `const key_type&`\
+Specifies the key of which value to access. If a value with given key does not exist it is automatically inserted.
 
 **Returns**
-- `value_type&`\
-Reference to the value at the given index.
+- `mapped_type&`\
+Reference to the value at the given key.
+
+***
+
+`public`
+```c++
+mapped_type& operator[](key_type&&);
+```
+Enables access to elements by key. 
+
+**Parameters**
+1) `key_type&&`\
+Specifies the key of which value to access. If a value with given key does not exist it is automatically inserted.
+
+**Returns**
+- `mapped_type&`\
+Reference to the value at the given key.
 
 ## begin
 `public` `const` `noexcept`
@@ -228,17 +230,17 @@ Iterator for the end of the object.
 ## contains
 `public` `const` `noexcept`
 ```c++
-bool contains(size_type) const noexcept;
+bool contains(const key_type&) const noexcept;
 ```
-Determines whether an element at a given index exists.
+Determines whether an element with given key exists.
 
 **Parameters**
-1) `size_type`\
-The index to check for existence of an element.
+1) `const key_type&`\
+The key to check for existence of an element.
 
 **Returns**
 - `bool`\
-`true` if an element exists at the given index, `false` otherwise.
+`true` if an element exists with the given key, `false` otherwise.
 
 ## end
 `public` `const` `noexcept`
