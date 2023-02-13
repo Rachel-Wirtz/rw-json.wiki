@@ -8,7 +8,7 @@ using u8writer  = basic_writer<char8_t>;
 using u16writer = basic_writer<char16_t>;
 using u32writer = basic_writer<char32_t>;
 ```
-Defines the grammar for when data is deserialized into json.
+Defines the grammar for when data is serialized into json.
 
 # Template Arguments
 
