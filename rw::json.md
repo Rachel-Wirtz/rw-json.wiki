@@ -55,7 +55,7 @@ using u32number = basic_number<char32_t>;
 ```
 Defines the json number value type.
 
-## [basic_object](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::basic_json::object)
+## [basic_object](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::object)
 ```c++
 using object    = basic_object<char>;
 using wobject   = basic_object<wchar_t>;
@@ -75,7 +75,7 @@ using u32reader = basic_reader<char32_t>;
 ```
 Defines the json reading grammar for all value types.
 
-## [basic_serializer](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::string)
+## [basic_serializer](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json::serializer)
 ```c++
 using serializer    = basic_serializer<char>;
 using wserializer   = basic_serializer<wchar_t>;
