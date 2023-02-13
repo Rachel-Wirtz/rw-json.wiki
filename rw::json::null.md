@@ -1,67 +1,96 @@
 ```c++
-struct null;
+template<typename Char, typename Traits, typename Allocator>
+class basic_null;
+
+using null    = basic_null<char>;
+using wnull   = basic_null<wchar_t>;
+using u8null  = basic_null<char8_t>;
+using u16null = basic_null<char16_t>;
+using u32null = basic_null<char32_t>;
 ```
-Defines the "null" value.
+Defines the null value type.
+
+# Template Arguments
+
+## Char
+Defines which character type to use.
+
+## Traits
+Defines which character traits to use. Defaults to `std::char_traits<Char>`.
+
+## Allocator
+Defines which allocator to use. Defaults to `std::allocator<Char>`.
+
+# Aliases
+
+## aliased_type
+`public`
+```cpp 
+using aliased_type = std::nullptr_t;
+```
+Represents the stored value's type.
 
 # Members
 
 ## _Value
 `private`
 ```c++
-std::nullptr_t _Value;
+aliased_type _Value{};
 ```
-The stored value.
+Represents the stored value.
 
 # Methods
 
 ## operator<<
-`public` `noexcept`
+`public`
 ```c++
-null& operator<<(auto const&) noexcept;
+template<typename T>
+basic_null& operator<<(auto T&);
 ```
-Creates the mapping to take `std::nullptr_t` as input.
+Creates the input mapping for certain types to be recognized as null.
 
 **Parameters**
-1) `auto const&`\
-Specifies the value to assign. Has to match `std::nullptr_t` exactly.
+1) `const T&`\
+Specifies the value to assign. Has to match [is_native_null_input](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_null_input) requirements.
 
 **Returns**
-- `null&`\
+- `basic_null&`\
 The instance which was assigned to.
 
 ## operator>>
-`public` `const` `noexcept`
+`public` `const`
 ```c++
-const null& operator>>(auto&) const noexcept;
+template<typename T>
+const basic_null& operator>>(T&) const;
 ```
-Creates the mapping to provide `std::nullptr_t` as output.
+Creates the output mapping for certain types to be recognized as null.
 
 **Parameters**
-1) `auto&`\
-Specifies the value to assign to. Has to match `std::nullptr_t` exactly.
+1) `T&`\
+Specifies the value to assign to. Has to match [is_native_null_output](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_null_output) requirements.
 
 **Returns**
-- `const null&`\
+- `const basic_null&`\
 The instance which was assigned from.
 
-## value
+## get
 `public` `const` `noexcept`
 ```c++
-const std::nullptr_t& value(void) const noexcept;
+const aliased_type& get(void) const noexcept;
 ```
 Enables access to the stored value.
 
 **Returns**
-- `const std::nullptr_t&`\
+- `const aliased_type&`\
 Reference to the value stored.
 
 ***
 `public` `noexcept`
 ```c++
-std::nullptr_t& value(void) noexcept;
+aliased_type& get(void) noexcept;
 ```
 Enables access to the stored value.
 
 **Returns**
-- `std::nullptr_t&`\
+- `aliased_type&`\
 Reference to the value stored.
