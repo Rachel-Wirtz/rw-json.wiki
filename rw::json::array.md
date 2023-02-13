@@ -24,49 +24,42 @@ Defines which allocator to use. Defaults to `std::allocator<Char>`.
 # Aliases
 
 ## value_type
-`public`
 ```cpp
 using value_type = basic_variant<Char, Traits, Allocator>;
 ```
 Defines the type stored into the array.
 
 ## allocator_type
-`public`
 ```cpp
 using allocator_type = typename rebind_alloc_t<Allocator, value_type>;
 ```
 Defines the allocator to use. Note that the classes `Allocator` gets rebound to match `value_type`.
 
 ## aliased_type
-`public`
 ```cpp 
 using aliased_type = std::vector<value_type, allocator_type>;
 ```
 Represents the container used internally.
 
 ## size_type
-`public`
 ```cpp 
 using size_type = typename aliased_type::size_type;
 ```
 Adopts the size type from aliased_type, usually `std::size_t`.
 
 ## difference_type
-`public`
 ```cpp 
 using difference_type = typename aliased_type::difference_type;
 ```
 Adopts the difference type from aliased_type, usually `std::ptrdiff_t`.
 
 ## iterator
-`public`
 ```cpp 
 using iterator = typename aliased_type::iterator;
 ```
 Adopts iterator from aliased_type.
 
 ## const_iterator
-`public`
 ```cpp 
 using const_iterator = typename aliased_type::const_iterator;
 ```
@@ -75,7 +68,6 @@ Adopts const_iterator from aliased_type.
 # Methods
 
 ## operator<<
-`public`
 ```c++
 template<typename T>
 basic_array& operator<<(const T&);
@@ -92,7 +84,6 @@ The instance which was assigned to.
 
 ***
 
-`public`
 ```c++
 template<typename T, size_type N>
 basic_array& operator<<(const std::array<T, N>&);
@@ -108,7 +99,6 @@ Specifies the value to assign. `T` Has to match [is_mapped_input](https://github
 The instance which was assigned to.
 
 ## operator>>
-`public` `const`
 ```c++
 template<typename T>
 const basic_array& operator>>(T&) const;
@@ -125,7 +115,6 @@ The instance which was assigned from.
 
 ***
 
-`public` `const`
 ```c++
 template<typename T, size_type N>
 const basic_array& operator>>(std::array<T, N>&) const;
@@ -141,7 +130,6 @@ Specifies the value to assign to. `T` has to match [is_mapped_output](https://gi
 The instance which was assigned from.
 
 ## operator[]
-`public` `const`
 ```c++
 const value_type& operator[](size_type) const;
 ```
@@ -157,7 +145,6 @@ Reference to the value at the given index.
 
 ***
 
-`public`
 ```c++
 value_type& operator[](size_type);
 ```
@@ -172,7 +159,6 @@ Specifies the index of which value to access. Careful however, as indices greate
 Reference to the value at the given index.
 
 ## begin
-`public` `const` `noexcept`
 ```c++
 const_iterator begin(void) const noexcept;
 ```
@@ -184,7 +170,6 @@ Iterator to the first element of the array.
 
 ***
 
-`public` `noexcept`
 ```c++
 iterator begin(void) noexcept;
 ```
@@ -195,7 +180,6 @@ Provides the begin iterator.
 Iterator to the first element of the array.
 
 ## cbegin
-`public` `const` `noexcept`
 ```c++
 const_iterator cbegin(void) const noexcept;
 ```
@@ -206,7 +190,6 @@ Provides the begin iterator.
 Iterator to the first element of the array.
 
 ## cend
-`public` `const` `noexcept`
 ```c++
 const_iterator cend(void) const noexcept;
 ```
@@ -217,7 +200,6 @@ Provides the end iterator.
 Iterator for the end of the array.
 
 ## contains
-`public` `const` `noexcept`
 ```c++
 bool contains(size_type) const noexcept;
 ```
@@ -232,7 +214,6 @@ The index to check for existence of an element.
 `true` if an element exists at the given index, `false` otherwise.
 
 ## end
-`public` `const` `noexcept`
 ```c++
 const_iterator end(void) const noexcept;
 ```
@@ -244,7 +225,6 @@ Iterator for the end of the array.
 
 ***
 
-`public` `noexcept`
 ```c++
 iterator end(void) noexcept;
 ```
@@ -255,7 +235,6 @@ Provides the end iterator.
 Iterator to the end of the array.
 
 ## get
-`public` `const` `noexcept`
 ```c++
 const aliased_type& get(void) const noexcept;
 ```
@@ -266,7 +245,6 @@ Enables access to the stored value.
 Reference to the value stored.
 
 ***
-`public` `noexcept`
 ```c++
 aliased_type& get(void) noexcept;
 ```
@@ -277,7 +255,6 @@ Enables access to the stored value.
 Reference to the value stored.
 
 ## size
-`public` `const` `noexcept`
 ```c++
 size_type size(void) const noexcept;
 ```
