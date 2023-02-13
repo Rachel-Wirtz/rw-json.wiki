@@ -1,1 +1,138 @@
-TBD
+```c++
+template<typename Char, typename Traits, typename Allocator>
+class basic_array;
+
+using array    = basic_array<char>;
+using warray   = basic_array<wchar_t>;
+using u8array  = basic_array<char8_t>;
+using u16array = basic_array<char16_t>;
+using u32array = basic_array<char32_t>;
+```
+Defines the array value type.
+
+# Template Arguments
+
+## Char
+Defines which character type to use.
+
+## Traits
+Defines which character traits to use. Defaults to `std::char_traits<Char>`.
+
+## Allocator
+Defines which allocator to use. Defaults to `std::allocator<Char>`.
+
+# Aliases
+
+## value_type
+`public`
+```cpp
+using value_type = basic_variant<Char, Traits, Allocator>;
+```
+Defines the type stored into the array.
+
+## allocator_type
+`public`
+```cpp
+using allocator_type = typename rebind_alloc_t<Allocator, value_type>;
+```
+Defines the allocator to use. Note that the classes `Allocator` gets rebound to match `value_type`.
+
+## aliased_type
+`public`
+```cpp 
+using aliased_type = std::vector<value_type, allocator_type>;
+```
+Represents the container used internally.
+
+## size_type
+`public`
+```cpp 
+using size_type = typename aliased_type::size_type;
+```
+Adopts the size type from aliased_type, usually `std::size_t`.
+
+## difference_type
+`public`
+```cpp 
+using difference_type = typename aliased_type::difference_type;
+```
+Adopts the difference type from aliased_type, usually `std::ptrdiff_t`.
+
+## iterator
+`public`
+```cpp 
+using iterator = typename aliased_type::iterator;
+```
+Adopts iterator from aliased_type.
+
+## const_iterator
+`public`
+```cpp 
+using const_iterator = typename aliased_type::const_iterator;
+```
+Adopts const_iterator from aliased_type.
+
+# Members
+
+## _Value
+`private`
+```c++
+aliased_type _Value{};
+```
+Represents the stored value.
+
+# Methods
+
+## operator<<
+`public`
+```c++
+template<typename T>
+basic_array& operator<<(auto T&);
+```
+Creates the input mapping for certain types to be recognized as array.
+
+**Parameters**
+1) `const T&`\
+Specifies the value to assign. Has to match [is_native_array_input](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_array_input) requirements.
+
+**Returns**
+- `basic_array&`\
+The instance which was assigned to.
+
+## operator>>
+`public` `const`
+```c++
+template<typename T>
+const basic_array& operator>>(T&) const;
+```
+Creates the output mapping for certain types to be recognized as array.
+
+**Parameters**
+1) `T&`\
+Specifies the value to assign to. Has to match [is_native_array_output](https://github.com/Rachel-Wirtz/rw-json/wiki/rw::json#is_native_array_output) requirements.
+
+**Returns**
+- `const basic_array&`\
+The instance which was assigned from.
+
+## get
+`public` `const` `noexcept`
+```c++
+const aliased_type& get(void) const noexcept;
+```
+Enables access to the stored value.
+
+**Returns**
+- `const aliased_type&`\
+Reference to the value stored.
+
+***
+`public` `noexcept`
+```c++
+aliased_type& get(void) noexcept;
+```
+Enables access to the stored value.
+
+**Returns**
+- `aliased_type&`\
+Reference to the value stored.
