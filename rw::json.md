@@ -233,3 +233,44 @@ Defines the basic requirements for a type to be used as output from `JBoolean` w
 
 **Requirements are fulfilled if:**
 * `T` is the same as `JBoolean::aliased_type`
+
+## is_default_null_input
+```c++
+template<typename T, typename JNull>
+concept is_default_null_input;
+```
+Defines the basic requirements for a type to be used as input to `JNull` which is set according to the template specialization used for [basic_null](#basic_null).
+
+**Requirements are fulfilled if:**
+* `T` is the same as `JNull::aliased_type`
+
+## is_default_null_output
+```c++
+template<typename T, typename JNull>
+concept is_default_null_output;
+```
+Defines the basic requirements for a type to be used as output from `JNull` which is set according to the template specialization used for [basic_null](#basic_null).
+
+**Requirements are fulfilled if:**
+* `T` is the same as `JNull::aliased_type`
+## is_default_number_input
+```c++
+template<typename T, typename JNumber>
+concept is_default_number_input;
+```
+Defines the basic requirements for a type to be used as input to `JNumber` which is set according to the template specialization used for [basic_number](#basic_number).
+
+**Requirements are fulfilled if:**
+* `T` is an arithmetic type
+* `T` is not `bool`
+
+## is_default_number_output
+```c++
+template<typename T, typename JNumber>
+concept is_default_number_output;
+```
+Defines the basic requirements for a type to be used as output from `JNumber` which is set according to the template specialization used for [basic_number](#basic_number).
+
+**Requirements are fulfilled if:**
+* `T` is an arithmetic type
+* `T` is not `bool`
