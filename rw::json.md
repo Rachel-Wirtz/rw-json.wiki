@@ -178,7 +178,7 @@ Determines if `Out` can take output from `In`.
 
 **Example**
 
-Many requirements in the library express that a type has to fulfill [is_user_output](#is_user_output) against [basic_variant](#basic_variant). Variant in this context is meant literally. A user type doesn't have to use [basic_variant](#basic_variant). It just needs to provide one mapping for one of the library value types, because [basic_variant](#basic_variant) is mapped automatically in the same time. In the following example, we fullfill [is_user_input](#is_user_input) against [object](#basic_object), but automatically also against [variant](#basic_variant).
+Many requirements in the library express that a type has to fulfill [is_user_output](#is_user_output) against [basic_variant](#basic_variant). Variant in this context is meant literally. A user type doesn't have to use [basic_variant](#basic_variant). It just needs to provide one mapping for one of the library value types, because [basic_variant](#basic_variant) is mapped automatically in the same time. In the following example, we fullfill [is_user_output](#is_user_output) against [object](#basic_object), but automatically also against [variant](#basic_variant).
 ```c++
 struct MyType { 
     int x{};
