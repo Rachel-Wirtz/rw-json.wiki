@@ -12,7 +12,7 @@ You will find that the documentation speaks a lot about "mapping". In the contex
 
 # Design Choices
 
-## Why do all classes have the same three template parameters even tho not all are used by all classes?
+## Why do all classes have the same three template parameters?
 JSON is a text based format, therefor we applied the template parameters that also `std::basic_string` uses to all of the object types. Those allow for consistency, easy extension and out of those we can derive any other type required (e.g. rebinding the allocators). 
 
 ## Why are values mapped using `operator<<` and `operator>>`?
